@@ -7,11 +7,12 @@
     "AIB": 23,
     "ACC": 23,
     "AID": 7,
+    "ACA": 29,
     "BBA": 5,
     "BBM": 7,
     "BIM": 3
   },
-  "count": 68,
+  "count": 95,
   "courses": [
     {
       "id": "ntcu:AIB10060:1",
@@ -1963,6 +1964,985 @@
       "room": "R203智慧教室",
       "campus": "英才校區（英才樓）",
       "instructor": "張敦程",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA00060:1",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 1,
+      "className": "諮一甲",
+      "code": "ACA00060",
+      "serial": "1",
+      "name": "人格心理學",
+      "nameEn": "Personality Psychology",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "302 303 304",
+      "room": "B305",
+      "campus": "民生校區（教育樓）",
+      "instructor": "方嘉琦",
+      "category": "專門課程",
+      "capacity": "52/52",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA00070:2",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 1,
+      "className": "諮一甲",
+      "code": "ACA00070",
+      "serial": "2",
+      "name": "行為統計學",
+      "nameEn": "Behavioral Statistics",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "402 403 404",
+      "room": "B305 K303a",
+      "campus": "民生校區（教育樓）",
+      "instructor": "游森期",
+      "category": "專門課程",
+      "capacity": "52/52",
+      "lang": "中文",
+      "note": "第一週在K303A電腦教室上課，其他週數上課，依授課教師安排。"
+    },
+    {
+      "id": "ntcu:ACA10170:3",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 1,
+      "className": "諮一甲",
+      "code": "ACA10170",
+      "serial": "3",
+      "name": "自我覺察與成長",
+      "nameEn": "Self Awareness and Growth",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "406 407 408",
+      "room": "B305",
+      "campus": "民生校區（教育樓）",
+      "instructor": "許建中",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA10230:4",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 1,
+      "className": "諮一甲",
+      "code": "ACA10230",
+      "serial": "4",
+      "name": "社會心理學",
+      "nameEn": "Social Psychology",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 5,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "502 503 504",
+      "room": "B305",
+      "campus": "民生校區（教育樓）",
+      "instructor": "許碧芬",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA40200:6",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 1,
+      "className": "諮一甲",
+      "code": "ACA40200",
+      "serial": "6",
+      "name": "企業概論",
+      "nameEn": "Introduction of Business",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "306 307 308",
+      "room": "B305",
+      "campus": "民生校區（教育樓）",
+      "instructor": "卓秀足",
+      "category": "專門課程",
+      "capacity": "52/52",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA00230:1",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 2,
+      "className": "諮二甲",
+      "code": "ACA00230",
+      "serial": "1",
+      "name": "諮商技術",
+      "nameEn": "Counseling Techniques",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "202 203 204",
+      "room": "B205翻轉教室",
+      "campus": "民生校區（教育樓）",
+      "instructor": "洪雅鳳",
+      "category": "專門課程",
+      "capacity": "52/48",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA00250:2",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 2,
+      "className": "諮二甲",
+      "code": "ACA00250",
+      "serial": "2",
+      "name": "社會科學研究法",
+      "nameEn": "Research Methods in Social Science",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "406 407 408",
+      "room": "B207",
+      "campus": "民生校區（教育樓）",
+      "instructor": "許碧芬",
+      "category": "專門課程",
+      "capacity": "52/48",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA20120:4",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 2,
+      "className": "諮二甲",
+      "code": "ACA20120",
+      "serial": "4",
+      "name": "遊戲治療",
+      "nameEn": "Play Therapy",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "302 303 304",
+      "room": "B205翻轉教室",
+      "campus": "民生校區（教育樓）",
+      "instructor": "羅明華",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA20390:6",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 2,
+      "className": "諮二甲",
+      "code": "ACA20390",
+      "serial": "6",
+      "name": "助人工作倫理與法規",
+      "nameEn": "Helping Work Ethics and Regulations",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 5,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "506 507 508",
+      "room": "B207",
+      "campus": "民生校區（教育樓）",
+      "instructor": "陳育瑮",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA20330:7",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 2,
+      "className": "諮二甲",
+      "code": "ACA20330",
+      "serial": "7",
+      "name": "團體輔導活動設計與實施",
+      "nameEn": "Developing school guidance program",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "306 307 308",
+      "room": "B208",
+      "campus": "民生校區（教育樓）",
+      "instructor": "陳育瑮",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "二甲、三甲合開"
+    },
+    {
+      "id": "ntcu:ACA20310:8",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 2,
+      "className": "諮二甲",
+      "code": "ACA20310",
+      "serial": "8",
+      "name": "員工協助方案",
+      "nameEn": "Employee Assistance Program",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "402 403 404",
+      "room": "B208",
+      "campus": "民生校區（教育樓）",
+      "instructor": "許碧芬",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "二甲、三甲合開"
+    },
+    {
+      "id": "ntcu:ACA10320:3",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 3,
+      "className": "諮三甲",
+      "code": "ACA10320",
+      "serial": "3",
+      "name": "社區心理與諮商",
+      "nameEn": "Community Psychology and Counseling",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "406 407 408",
+      "room": "B208",
+      "campus": "民生校區（教育樓）",
+      "instructor": "陳育瑮",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA20150:5",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 3,
+      "className": "諮三甲",
+      "code": "ACA20150",
+      "serial": "5",
+      "name": "生涯輔導與諮商",
+      "nameEn": "Career Guidance and Counseling",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "106 107 108",
+      "room": "B208",
+      "campus": "民生校區（教育樓）",
+      "instructor": "卓秀足",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA00280:7",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 3,
+      "className": "諮三甲",
+      "code": "ACA00280",
+      "serial": "7",
+      "name": "畢業專題(一)",
+      "nameEn": "Graduation Project(I)",
+      "required": "必修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "1"
+          ]
+        }
+      ],
+      "timeRaw": "401",
+      "room": "B207",
+      "campus": "民生校區（教育樓）",
+      "instructor": "游森期",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA00280:8",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 3,
+      "className": "諮三甲",
+      "code": "ACA00280",
+      "serial": "8",
+      "name": "畢業專題(一)",
+      "nameEn": "Graduation Project(I)",
+      "required": "必修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "1"
+          ]
+        }
+      ],
+      "timeRaw": "201",
+      "room": "B207",
+      "campus": "民生校區（教育樓）",
+      "instructor": "許碧芬",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA00280:9",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 3,
+      "className": "諮三甲",
+      "code": "ACA00280",
+      "serial": "9",
+      "name": "畢業專題(一)",
+      "nameEn": "Graduation Project(I)",
+      "required": "必修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "1"
+          ]
+        }
+      ],
+      "timeRaw": "401",
+      "room": "B208",
+      "campus": "民生校區（教育樓）",
+      "instructor": "羅明華",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA00280:10",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 3,
+      "className": "諮三甲",
+      "code": "ACA00280",
+      "serial": "10",
+      "name": "畢業專題(一)",
+      "nameEn": "Graduation Project(I)",
+      "required": "必修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "1"
+          ]
+        }
+      ],
+      "timeRaw": "401",
+      "room": "B301",
+      "campus": "民生校區（教育樓）",
+      "instructor": "洪雅鳳",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA00280:11",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 3,
+      "className": "諮三甲",
+      "code": "ACA00280",
+      "serial": "11",
+      "name": "畢業專題(一)",
+      "nameEn": "Graduation Project(I)",
+      "required": "必修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "1"
+          ]
+        }
+      ],
+      "timeRaw": "201",
+      "room": "B208",
+      "campus": "民生校區（教育樓）",
+      "instructor": "卓秀足",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA00280:12",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 3,
+      "className": "諮三甲",
+      "code": "ACA00280",
+      "serial": "12",
+      "name": "畢業專題(一)",
+      "nameEn": "Graduation Project(I)",
+      "required": "必修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "1"
+          ]
+        }
+      ],
+      "timeRaw": "401",
+      "room": "B305",
+      "campus": "民生校區（教育樓）",
+      "instructor": "張曉佩",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA00280:13",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 3,
+      "className": "諮三甲",
+      "code": "ACA00280",
+      "serial": "13",
+      "name": "畢業專題(一)",
+      "nameEn": "Graduation Project(I)",
+      "required": "必修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "1"
+          ]
+        }
+      ],
+      "timeRaw": "401",
+      "room": "B307",
+      "campus": "民生校區（教育樓）",
+      "instructor": "李宜蓉",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA00280:14",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 3,
+      "className": "諮三甲",
+      "code": "ACA00280",
+      "serial": "14",
+      "name": "畢業專題(一)",
+      "nameEn": "Graduation Project(I)",
+      "required": "必修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "1"
+          ]
+        }
+      ],
+      "timeRaw": "201",
+      "room": "B301",
+      "campus": "民生校區（教育樓）",
+      "instructor": "許建中",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA00280:15",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 3,
+      "className": "諮三甲",
+      "code": "ACA00280",
+      "serial": "15",
+      "name": "畢業專題(一)",
+      "nameEn": "Graduation Project(I)",
+      "required": "必修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "1"
+          ]
+        }
+      ],
+      "timeRaw": "401",
+      "room": "B402",
+      "campus": "民生校區（教育樓）",
+      "instructor": "方嘉琦",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA10410:16",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 3,
+      "className": "諮三甲",
+      "code": "ACA10410",
+      "serial": "16",
+      "name": "健康心理學",
+      "nameEn": "Health Psychology",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "202 203 204",
+      "room": "B208",
+      "campus": "民生校區（教育樓）",
+      "instructor": "許建中",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA20430:18",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 3,
+      "className": "諮三甲",
+      "code": "ACA20430",
+      "serial": "18",
+      "name": "個別諮商實習",
+      "nameEn": "Individual Counseling Practicum",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 5,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "506 507 508",
+      "room": "B208",
+      "campus": "民生校區（教育樓）",
+      "instructor": "方嘉琦",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA00280:19",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 3,
+      "className": "諮三甲",
+      "code": "ACA00280",
+      "serial": "19",
+      "name": "畢業專題(一)",
+      "nameEn": "Graduation Project(I)",
+      "required": "必修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "1"
+          ]
+        }
+      ],
+      "timeRaw": "201",
+      "room": "B307",
+      "campus": "民生校區（教育樓）",
+      "instructor": "陳育瑮",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA10290:1",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 4,
+      "className": "諮四甲",
+      "code": "ACA10290",
+      "serial": "1",
+      "name": "多元文化諮商",
+      "nameEn": "Multi-cultural Counseling",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "306 307 308",
+      "room": "B301",
+      "campus": "民生校區（教育樓）",
+      "instructor": "張曉佩",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACA20400:2",
+      "school": "ntcu",
+      "dept": "諮心系",
+      "deptCode": "ACA",
+      "deptTags": [
+        "ACA"
+      ],
+      "level": "學士班",
+      "grade": 4,
+      "className": "諮四甲",
+      "code": "ACA20400",
+      "serial": "2",
+      "name": "伴侶與家族諮商",
+      "nameEn": "Couple and Family Counseling",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "302 303 304",
+      "room": "B301",
+      "campus": "民生校區（教育樓）",
+      "instructor": "李宜蓉",
       "category": "專門課程",
       "capacity": "52/0",
       "lang": "中文",

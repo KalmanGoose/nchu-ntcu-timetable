@@ -66,7 +66,7 @@
     "ntcu": {
       "name": "臺中教育大學",
       "short": "中教大",
-      "program": "管理學院（國企／文創／事經所）與全校不分系",
+      "program": "國企／文創／全校不分系／諮商與應用心理／事經所",
       "sourceUrl": "https://ecs.ntcu.edu.tw/pub/TchSchedule_Search.aspx",
       "periods": {
         "1": {
