@@ -5,6 +5,21 @@
   const Storage = window.TimetableStorage;
   const MathUtil = window.TimetableMath;
 
+  const ICONS = {
+    pin: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+    user: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.4 4.7-5 8-5s6.4 1.6 8 5"/></svg>`,
+    clock: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>`,
+    alert: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m10.29 3.86-8.4 14.5A2 2 0 0 0 3.62 21h16.76a2 2 0 0 0 1.73-2.64l-8.4-14.5a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+    check: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+    plus: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+    chevronRight: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`,
+    calendarEmpty: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+    sun: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+    moon: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>`,
+    auto: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>`,
+    checkCircle: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/></svg>`,
+  };
+
   const state = Storage.loadState();
   const filters = {
     query: "",
@@ -44,27 +59,28 @@
       root.removeAttribute("data-theme");
     }
     const icon = document.getElementById("themeIcon");
-    icon.textContent = state.theme === "dark" ? "☾" : state.theme === "light" ? "☀" : "◐";
+    icon.innerHTML =
+      state.theme === "dark" ? ICONS.moon : state.theme === "light" ? ICONS.sun : ICONS.auto;
   }
 
   function getSelectedCourses() {
     return state.selectedIds.map((id) => courseMap.get(id)).filter(Boolean);
   }
 
-  function schoolBadge(course) {
-    const cls = course.school === "nchu" ? "badge-nchu" : "badge-ntcu";
+  function schoolTag(course) {
+    const cls = course.school === "nchu" ? "tag-nchu" : "tag-ntcu";
     const label = course.school === "nchu" ? "中興" : "中教大";
-    return `<span class="badge ${cls}">${label}</span>`;
+    return `<span class="tag ${cls}">${label}</span>`;
   }
 
-  function extraBadges(course) {
-    const parts = [schoolBadge(course)];
-    parts.push(`<span class="badge badge-neutral">${esc(course.required)} · ${esc(course.credits)}學分</span>`);
+  function extraTags(course) {
+    const parts = [schoolTag(course)];
+    parts.push(`<span class="tag tag-neutral">${esc(course.required)} · ${esc(course.credits)} 學分</span>`);
     if (course.level === "碩士班") {
-      parts.push(`<span class="badge badge-warning">碩班</span>`);
+      parts.push(`<span class="tag tag-warning">碩班</span>`);
     }
     if (course.lang && (course.lang.includes("EMI") || course.lang.includes("全英") || course.lang === "英")) {
-      parts.push(`<span class="badge badge-warning">EMI</span>`);
+      parts.push(`<span class="tag tag-warning">EMI</span>`);
     }
     return parts.join("");
   }
@@ -100,6 +116,24 @@
     }
   }
 
+  function renderPresetButtons(container, attrName) {
+    container.innerHTML = (periodsMeta.presets || [])
+      .map(
+        (pr) => `
+        <button class="preset-card" type="button" ${attrName}="${esc(pr.id)}">
+          <div>
+            <div class="preset-card-title">${esc(pr.label)}</div>
+            <div class="preset-card-desc">${esc(pr.description || "")}</div>
+          </div>
+          ${ICONS.chevronRight}
+        </button>`
+      )
+      .join("");
+    container.querySelectorAll(`[${attrName}]`).forEach((btn) => {
+      btn.onclick = () => loadPreset(btn.getAttribute(attrName));
+    });
+  }
+
   function renderScheduleTab(selected, conflicts) {
     const btnDay = document.getElementById("btnViewDay");
     const btnWeek = document.getElementById("btnViewWeek");
@@ -122,7 +156,7 @@
             `${esc(p.a.name)} ↔ ${esc(p.b.name)}（${MathUtil.DAY_LABELS[p.hits[0].day]}）`
         )
         .join("；");
-      banner.innerHTML = `<strong>⚠ 偵測到 ${conflicts.pairs.length} 組衝堂：</strong>${items} <button type="button" data-jump-day="${jumpDay}">跳至${MathUtil.DAY_LABELS[jumpDay]}</button>`;
+      banner.innerHTML = `${ICONS.alert}<div><strong>偵測到 ${conflicts.pairs.length} 組衝堂：</strong>${items} <button type="button" data-jump-day="${jumpDay}">查看${MathUtil.DAY_LABELS[jumpDay]}</button></div>`;
       banner.classList.remove("hidden");
       const jumpBtn = banner.querySelector("[data-jump-day]");
       if (jumpBtn) {
@@ -137,7 +171,6 @@
       banner.classList.add("hidden");
     }
 
-    // Build day counts & conflict flags
     const dayBuckets = { 1: [], 2: [], 3: [], 4: [], 5: [] };
     for (const c of selected) {
       const intervals = MathUtil.expandCourseIntervals(c, periodsMeta);
@@ -151,17 +184,25 @@
       dayBuckets[d].sort((a, b) => a.iv.startMin - b.iv.startMin);
     }
 
-    // Render day pills
+    // Day pills with colored school dots
     const pillsEl = document.getElementById("dayPills");
     pillsEl.innerHTML = [1, 2, 3, 4, 5]
       .map((d) => {
-        const hasConf = dayBuckets[d].some((item) => {
-          const cs = conflicts.byCourse[item.course.id] || [];
-          return cs.some((x) => x.day === d);
-        });
+        const list = dayBuckets[d];
+        const hasConf = list.some((item) =>
+          (conflicts.byCourse[item.course.id] || []).some((x) => x.day === d)
+        );
+        const dots = list
+          .slice(0, 4)
+          .map((item) => {
+            const isC = (conflicts.byCourse[item.course.id] || []).some((x) => x.day === d);
+            const cls = isC ? "conflict" : item.course.school;
+            return `<span class="mini-dot ${cls}"></span>`;
+          })
+          .join("");
         return `<button class="day-pill ${state.activeDay === d ? "active" : ""} ${hasConf ? "has-conflict" : ""}" type="button" data-day="${d}">
-          <span>${MathUtil.DAY_SHORT[d]}</span>
-          <span class="pill-count">${dayBuckets[d].length} 堂</span>
+          <span class="day-char">${MathUtil.DAY_SHORT[d]}</span>
+          <span class="day-dots">${dots || '<span class="mini-dot" style="opacity:0"></span>'}</span>
         </button>`;
       })
       .join("");
@@ -173,73 +214,70 @@
       };
     });
 
-    // Empty state if no courses selected at all
+    const dayHead = document.getElementById("dayHeader");
+    const items = dayBuckets[state.activeDay] || [];
+    const dayCredits = items.reduce((acc, it) => acc + (Number(it.course.credits) || 0), 0);
+    dayHead.innerHTML = `<h2>${MathUtil.DAY_LABELS[state.activeDay]}</h2><span>${items.length ? `${items.length} 堂 · ${dayCredits} 學分` : "無排課"}</span>`;
+
     const dayListEl = document.getElementById("daySwipeArea");
     if (selected.length === 0) {
-      const presets = (periodsMeta.presets || [])
-        .map(
-          (pr) =>
-            `<button class="btn btn-secondary btn-block" type="button" data-load-preset="${esc(pr.id)}">${esc(pr.label)}</button>`
-        )
-        .join("");
       dayListEl.innerHTML = `
         <div class="empty-state">
+          <div class="empty-icon">${ICONS.calendarEmpty}</div>
           <h3>課表目前是空的</h3>
-          <p>可以前往「找課」自己挑選，或先載入一組公開課號範例測試衝堂與學分規則（不會上傳任何資料）。</p>
-          <div class="stack-buttons">
-            <button class="btn btn-primary btn-block" type="button" id="emptyGoBrowse">去「找課」挑課程</button>
-            ${presets}
-          </div>
+          <p>前往「找課」挑選課程，或先載入一組公開課號範例測試跨校衝堂與學分比例。</p>
+          <button class="btn btn-primary btn-block" type="button" id="emptyGoBrowse" style="margin-bottom:10px">去「找課」挑課程</button>
+          <div id="emptyPresets" class="preset-list" style="margin-bottom:0"></div>
         </div>`;
       document.getElementById("emptyGoBrowse").onclick = () => switchTab("browse");
-      dayListEl.querySelectorAll("[data-load-preset]").forEach((b) => {
-        b.onclick = () => loadPreset(b.dataset.loadPreset);
-      });
+      renderPresetButtons(document.getElementById("emptyPresets"), "data-load-preset");
+    } else if (items.length === 0) {
+      dayListEl.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">${ICONS.calendarEmpty}</div>
+          <h3>${MathUtil.DAY_LABELS[state.activeDay]}沒有課</h3>
+          <p>好好休息，或左右滑動看看其他天的安排。</p>
+        </div>`;
     } else {
-      const items = dayBuckets[state.activeDay] || [];
-      if (items.length === 0) {
-        dayListEl.innerHTML = `
-          <div class="empty-state">
-            <h3>${MathUtil.DAY_LABELS[state.activeDay]}沒排課</h3>
-            <p>這天是空的，左右滑動看看其他天，或去「找課」加課。</p>
-          </div>`;
-      } else {
-        dayListEl.innerHTML = items
-          .map(({ course, iv }) => {
-            const cConflicts = (conflicts.byCourse[course.id] || []).filter(
-              (x) => x.day === state.activeDay
-            );
-            const confHtml = cConflicts.length
-              ? `<div class="slot-conflict-note">⚠ 衝堂：${cConflicts
-                  .map((x) => `${esc(x.other.name)}（${x.time}）`)
-                  .join("、")}</div>`
-              : "";
-            const roomText = course.room
-              ? `${esc(course.room)}${course.campus ? " · " + esc(course.campus) : ""}`
-              : "教室未定";
-            return `
+      dayListEl.innerHTML = items
+        .map(({ course, iv }) => {
+          const cConflicts = (conflicts.byCourse[course.id] || []).filter(
+            (x) => x.day === state.activeDay
+          );
+          const confHtml = cConflicts.length
+            ? `<div class="slot-conflict-note">${ICONS.alert}<span>衝堂：${cConflicts
+                .map((x) => `${esc(x.other.name)}（${x.time}）`)
+                .join("、")}</span></div>`
+            : "";
+          const roomText = course.room
+            ? `${esc(course.room)}${course.campus ? " · " + esc(course.campus) : ""}`
+            : "教室未定";
+          return `
+            <div class="t-row">
+              <div class="t-rail">
+                <div>
+                  <div class="t-start">${iv.start}</div>
+                  <div class="t-period">${esc(iv.periodLabel)} 節</div>
+                </div>
+                <div class="t-end">${iv.end}</div>
+              </div>
               <article class="slot-card ${course.school} ${cConflicts.length ? "conflict" : ""}" data-course-id="${esc(course.id)}">
                 <div class="slot-top">
-                  <div>
-                    <span class="slot-time">${iv.start}–${iv.end}</span>
-                    <span class="slot-period">第 ${esc(iv.periodLabel)} 節</span>
-                  </div>
-                  <div class="badges">${schoolBadge(course)}</div>
+                  <div class="badges">${schoolTag(course)}<span class="tag tag-neutral">${esc(course.required)} · ${esc(course.credits)} 學分</span></div>
                 </div>
                 <h3 class="slot-title">${esc(course.name)}</h3>
-                <div class="slot-meta">
-                  <span>📍 ${roomText}</span>
-                  <span>👤 ${esc(course.instructor || "待聘")}</span>
-                  <span>${esc(course.dept)} · ${esc(course.required)} ${esc(course.credits)}學分</span>
+                <div class="meta-row">
+                  <span class="meta-item">${ICONS.pin}${roomText}</span>
+                  <span class="meta-item">${ICONS.user}${esc(course.instructor || "待聘")}</span>
                 </div>
                 ${confHtml}
-              </article>`;
-          })
-          .join("");
-        dayListEl.querySelectorAll("[data-course-id]").forEach((card) => {
-          card.onclick = () => openCourseDetail(card.dataset.courseId);
-        });
-      }
+              </article>
+            </div>`;
+        })
+        .join("");
+      dayListEl.querySelectorAll("[data-course-id]").forEach((card) => {
+        card.onclick = () => openCourseDetail(card.dataset.courseId);
+      });
     }
 
     renderWeekGrid(dayBuckets, conflicts);
@@ -247,8 +285,9 @@
 
   function renderWeekGrid(dayBuckets, conflicts) {
     const grid = document.getElementById("weekGrid");
-    const START_MIN = 8 * 60; // 08:00
-    const PX_PER_MIN = 40 / 60; // 40px per hour
+    const START_MIN = 8 * 60;
+    const HOUR_PX = 42;
+    const PX_PER_MIN = HOUR_PX / 60;
 
     const headers = `<div class="week-head"></div>${[1, 2, 3, 4, 5]
       .map((d) => `<div class="week-head">${MathUtil.DAY_SHORT[d]}</div>`)
@@ -256,7 +295,7 @@
 
     const hourMarks = [];
     for (let h = 8; h <= 22; h++) {
-      const top = (h - 8) * 40;
+      const top = (h - 8) * HOUR_PX;
       hourMarks.push(`<span class="hour-mark" style="top:${top}px">${String(h).padStart(2, "0")}</span>`);
     }
     const hoursCol = `<div class="week-hours">${hourMarks.join("")}</div>`;
@@ -264,13 +303,15 @@
     const dayCols = [1, 2, 3, 4, 5]
       .map((d) => {
         const list = dayBuckets[d] || [];
-        // Group overlapping blocks so colliding courses display side-by-side
         const placed = list.map((item) => ({ ...item, col: 0, totalCols: 1 }));
         for (let i = 0; i < placed.length; i++) {
           const group = [placed[i]];
           for (let j = 0; j < placed.length; j++) {
             if (i === j) continue;
-            if (placed[i].iv.startMin < placed[j].iv.endMin && placed[j].iv.startMin < placed[i].iv.endMin) {
+            if (
+              placed[i].iv.startMin < placed[j].iv.endMin &&
+              placed[j].iv.startMin < placed[i].iv.endMin
+            ) {
               group.push(placed[j]);
             }
           }
@@ -285,11 +326,11 @@
         const blocks = placed
           .map((p) => {
             const top = Math.max(0, (p.iv.startMin - START_MIN) * PX_PER_MIN);
-            const height = Math.max(24, (p.iv.endMin - p.iv.startMin) * PX_PER_MIN);
+            const height = Math.max(26, (p.iv.endMin - p.iv.startMin) * PX_PER_MIN);
             const wPct = 100 / p.totalCols;
             const leftPct = p.col * wPct;
             const isConf = (conflicts.byCourse[p.course.id] || []).some((x) => x.day === d);
-            return `<div class="week-block ${p.course.school} ${isConf ? "conflict" : ""}" style="top:${top}px;height:${height}px;left:calc(${leftPct}% + 1px);width:calc(${wPct}% - 2px);" data-course-id="${esc(p.course.id)}" title="${esc(p.course.name)} ${p.iv.start}-${p.iv.end}">
+            return `<div class="week-block ${p.course.school} ${isConf ? "conflict" : ""}" style="top:${top}px;height:${height}px;left:calc(${leftPct}% + 2px);width:calc(${wPct}% - 4px);" data-course-id="${esc(p.course.id)}" title="${esc(p.course.name)} ${p.iv.start}-${p.iv.end}">
               <span class="week-block-name">${esc(p.course.name)}</span>
               <span class="week-block-room">${esc(p.course.room || "")}</span>
             </div>`;
@@ -340,11 +381,11 @@
 
   function renderBrowseTab(selected) {
     const filtered = allCourses.filter((c) => courseMatchesFilters(c, selected));
-    document.getElementById("browseCount").textContent = `顯示 ${filtered.length} / ${allCourses.length} 門課程`;
+    document.getElementById("browseCount").textContent = `顯示 ${filtered.length} / ${allCourses.length} 門`;
 
     const listEl = document.getElementById("courseList");
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="empty-state"><h3>找不到符合條件的課程</h3><p>試試放寬關鍵字或切換篩選條件。</p></div>`;
+      listEl.innerHTML = `<div class="empty-state"><h3>找不到符合條件的課程</h3><p>試試換個關鍵字或放寬篩選條件。</p></div>`;
       return;
     }
 
@@ -356,19 +397,23 @@
           : MathUtil.findConflictsWithSelection(c, selected, periodsMeta);
         const timeStr = MathUtil.formatCourseTime(c, periodsMeta);
         const btnCls = isAdded ? "added" : wouldConf.length ? "would-conflict" : "";
-        const btnLabel = isAdded ? "已加入" : wouldConf.length ? "會衝堂" : "＋加入";
+        const btnHtml = isAdded
+          ? `${ICONS.check}<span>已選</span>`
+          : wouldConf.length
+          ? `${ICONS.alert}<span>衝堂</span>`
+          : `${ICONS.plus}<span>加入</span>`;
         return `
           <article class="course-item ${isAdded ? "selected" : ""}">
             <div class="course-item-main" data-detail-id="${esc(c.id)}">
-              <div class="badges">${extraBadges(c)}</div>
+              <div class="badges">${extraTags(c)}</div>
               <h3 class="course-name">${esc(c.name)}</h3>
               <div class="course-sub">
-                <span>🕒 ${esc(timeStr)}</span>
-                <span>📍 ${esc(c.room || "未定")}${c.campus ? " · " + esc(c.campus) : ""} ｜ 👤 ${esc(c.instructor || "待聘")}</span>
-                <span>${esc(c.dept)} · ${esc(c.code)}${c.note ? " · " + esc(c.note) : ""}</span>
+                <div class="course-sub-line">${ICONS.clock}<span>${esc(timeStr)}</span></div>
+                <div class="course-sub-line">${ICONS.pin}<span>${esc(c.room || "未定")}${c.campus ? " · " + esc(c.campus) : ""} · ${esc(c.instructor || "待聘")}</span></div>
+                ${c.note ? `<div class="course-note">${esc(c.note)}</div>` : ""}
               </div>
             </div>
-            <button class="course-action ${btnCls}" type="button" data-toggle-id="${esc(c.id)}">${btnLabel}</button>
+            <button class="course-action ${btnCls}" type="button" data-toggle-id="${esc(c.id)}">${btnHtml}</button>
           </article>`;
       })
       .join("");
@@ -381,20 +426,51 @@
     });
   }
 
+  function renderDonut(summary) {
+    const el = document.getElementById("donutChart");
+    const r = 44;
+    const circ = 2 * Math.PI * r;
+    const total = summary.total;
+    if (total <= 0) {
+      el.innerHTML = `
+        <svg viewBox="0 0 112 112" width="112" height="112">
+          <circle cx="56" cy="56" r="${r}" fill="none" stroke="var(--bg-subtle)" stroke-width="13"/>
+        </svg>
+        <div class="donut-center"><strong>0</strong><span>總學分</span></div>`;
+      return;
+    }
+    const nchuLen = (summary.nchu / total) * circ;
+    const ntcuLen = (summary.ntcu / total) * circ;
+    el.innerHTML = `
+      <svg viewBox="0 0 112 112" width="112" height="112" style="transform:rotate(-90deg)">
+        <circle cx="56" cy="56" r="${r}" fill="none" stroke="var(--bg-subtle)" stroke-width="13"/>
+        <circle cx="56" cy="56" r="${r}" fill="none" stroke="var(--nchu)" stroke-width="13" stroke-dasharray="${nchuLen} ${circ}" stroke-linecap="butt"/>
+        <circle cx="56" cy="56" r="${r}" fill="none" stroke="var(--ntcu)" stroke-width="13" stroke-dasharray="${ntcuLen} ${circ}" stroke-dashoffset="${-nchuLen}" stroke-linecap="butt"/>
+      </svg>
+      <div class="donut-center"><strong>${total}</strong><span>總學分</span></div>`;
+  }
+
   function renderCreditsTab(selected, summary, conflicts) {
     document.getElementById("statTotal").textContent = summary.total;
     document.getElementById("statNchu").textContent = summary.nchu;
     document.getElementById("statNtcu").textContent = summary.ntcu;
+    renderDonut(summary);
 
     const pct = Math.min(100, Math.round(summary.crossRatio * 100));
     document.getElementById("ratioText").textContent = `${pct}%`;
     const bar = document.getElementById("ratioBar");
     bar.style.width = `${pct}%`;
-    bar.classList.toggle("over", summary.ntcu > 0 && summary.crossRatio > (periodsMeta.graduationRules.maxCrossSchoolRatio || 1 / 3));
+    bar.classList.toggle(
+      "over",
+      summary.ntcu > 0 && summary.crossRatio > (periodsMeta.graduationRules.maxCrossSchoolRatio || 1 / 3)
+    );
 
     const warnEl = document.getElementById("ruleWarnings");
     warnEl.innerHTML = summary.warnings
-      .map((w) => `<div class="banner banner-${w.level}">${esc(w.text)}</div>`)
+      .map(
+        (w) =>
+          `<div class="alert-card ${w.level}">${w.level === "info" ? ICONS.checkCircle : ICONS.alert}<div>${esc(w.text)}</div></div>`
+      )
       .join("");
 
     const confListEl = document.getElementById("creditsConflictList");
@@ -402,39 +478,22 @@
       confListEl.innerHTML = conflicts.pairs
         .map(
           (p) =>
-            `<div class="banner banner-danger"><strong>衝堂：</strong>${esc(p.a.name)} ↔ ${esc(p.b.name)}（${MathUtil.DAY_LABELS[p.hits[0].day]}）</div>`
+            `<div class="alert-card danger">${ICONS.alert}<div><strong>衝堂：</strong>${esc(p.a.name)} ↔ ${esc(p.b.name)}（${MathUtil.DAY_LABELS[p.hits[0].day]}）</div></div>`
         )
         .join("");
     } else if (selected.length > 0) {
-      confListEl.innerHTML = `<div class="banner banner-info">目前所選課程無衝堂。</div>`;
+      confListEl.innerHTML = `<div class="alert-card info">${ICONS.checkCircle}<div>目前所選課程無衝堂。</div></div>`;
     } else {
       confListEl.innerHTML = "";
     }
 
-    // Presets
-    const presetsEl = document.getElementById("presetButtons");
-    presetsEl.innerHTML = (periodsMeta.presets || [])
-      .map(
-        (pr) =>
-          `<button class="btn btn-secondary btn-block" type="button" data-preset="${esc(pr.id)}">${esc(pr.label)}</button>`
-      )
-      .join("");
-    presetsEl.querySelectorAll("[data-preset]").forEach((btn) => {
-      btn.onclick = () => loadPreset(btn.dataset.preset);
-    });
+    renderPresetButtons(document.getElementById("presetButtons"), "data-preset");
 
-    // Tracker (purely blank local-only checkboxes)
     const reqList = periodsMeta.referenceRequired || [];
-    let checkedReqCredits = 0;
-    let checkedReqCount = 0;
     const checklistEl = document.getElementById("requiredChecklist");
     checklistEl.innerHTML = reqList
       .map((item) => {
         const checked = Boolean(state.checkedRequired[item.id]);
-        if (checked) {
-          checkedReqCredits += item.credits;
-          checkedReqCount += 1;
-        }
         return `<label class="check-row">
           <input type="checkbox" data-req-id="${esc(item.id)}" ${checked ? "checked" : ""} />
           <span>${esc(item.name)}</span>
@@ -455,15 +514,11 @@
     document.getElementById("mcDeptElective").value = mc.deptElective;
     document.getElementById("mcExternal").value = mc.external;
     document.getElementById("mcPe").value = mc.pe;
-
     updateTrackerSummary();
 
-    // Timeline
     const tl = periodsMeta.timeline || [];
     document.getElementById("timelineList").innerHTML = tl
-      .map(
-        (t) => `<li><span class="timeline-date">${esc(t.date)}</span><span>${esc(t.label)}</span></li>`
-      )
+      .map((t) => `<li><span class="timeline-date">${esc(t.date)}</span><span>${esc(t.label)}</span></li>`)
       .join("");
   }
 
@@ -483,7 +538,7 @@
     const eVal = Math.min(24, Number(mc.external) || 0);
     const totalDone = gVal + dVal + eVal + checkedReqCredits;
     document.getElementById("trackerSummary").innerHTML =
-      `已勾選必修 <strong>${checkedReqCount}/${reqList.length}</strong> 門（${checkedReqCredits}/40 學分）｜手動填入＋必修合計 <strong>${totalDone}/128</strong> 學分（不含體育；外系上限採計 24）。`;
+      `已勾選必修 <strong>${checkedReqCount}/${reqList.length}</strong> 門（${checkedReqCredits}/40 學分）｜手動合計 <strong>${totalDone}/128</strong> 學分（不含體育；外系上限 24）。`;
   }
 
   function toggleCourse(courseId) {
@@ -502,7 +557,7 @@
     persist();
     renderAll();
     if (conf.length > 0) {
-      showToast(`已加入「${course.name}」（⚠ 與 ${conf[0].other.name} 衝堂）`);
+      showToast(`已加入（與 ${conf[0].other.name} 衝堂）`);
     } else {
       showToast(`已加入「${course.name}」`);
     }
@@ -515,7 +570,7 @@
     persist();
     renderAll();
     switchTab("schedule");
-    showToast(`已載入「${preset.label}」`);
+    showToast(`已載入範例`);
   }
 
   function openCourseDetail(courseId) {
@@ -524,29 +579,33 @@
     const isAdded = state.selectedIds.includes(c.id);
     const conflicts = MathUtil.findConflictsWithSelection(c, getSelectedCourses(), periodsMeta);
     const confHtml = conflicts.length
-      ? `<div class="banner banner-danger"><strong>⚠ 與下列已選課程衝堂：</strong>${conflicts
+      ? `<div class="alert-card danger">${ICONS.alert}<div><strong>與已選課程衝堂：</strong>${conflicts
           .map((x) => esc(x.other.name))
-          .join("、")}</div>`
+          .join("、")}</div></div>`
       : "";
     const roomStr = `${c.room || "未定"}${c.campus ? "（" + c.campus + "）" : ""}`;
+    const rows = [
+      ["開課單位", `${c.dept}（${c.className}）`],
+      ["課程代碼", `${c.code}${c.serial ? " / 序號 " + c.serial : ""}`],
+      ["上課時間", MathUtil.formatCourseTime(c, periodsMeta)],
+      ["教室校區", roomStr],
+      ["授課教師", c.instructor || "待聘"],
+      ["授課語言", c.lang || "中文"],
+      ["名額資訊", c.capacity || "—"],
+    ];
+    if (c.note) rows.push(["備註", c.note]);
+    const dlHtml = rows
+      .map(([k, v]) => `<div class="detail-dl-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
+      .join("");
     document.getElementById("detailBody").innerHTML = `
-      <div class="badges">${extraBadges(c)}</div>
+      <div class="badges">${extraTags(c)}</div>
       <h2 id="detailTitle" class="detail-title">${esc(c.name)}</h2>
       <p class="detail-en">${esc(c.nameEn || "")}</p>
       ${confHtml}
-      <dl class="detail-dl">
-        <dt>開課單位</dt><dd>${esc(c.dept)}（${esc(c.className)}）</dd>
-        <dt>課程代碼</dt><dd>${esc(c.code)}${c.serial ? " / 序號 " + esc(c.serial) : ""}</dd>
-        <dt>上課時間</dt><dd>${esc(MathUtil.formatCourseTime(c, periodsMeta))}</dd>
-        <dt>教室校區</dt><dd>${esc(roomStr)}</dd>
-        <dt>授課教師</dt><dd>${esc(c.instructor || "待聘")}</dd>
-        <dt>授課語言</dt><dd>${esc(c.lang || "中文")}</dd>
-        <dt>名額資訊</dt><dd>${esc(c.capacity || "—")}</dd>
-        ${c.note ? `<dt>備註</dt><dd>${esc(c.note)}</dd>` : ""}
-      </dl>
+      <dl class="detail-dl">${dlHtml}</dl>
       <div class="detail-actions">
-        <button id="detailToggleBtn" class="btn ${isAdded ? "btn-danger-outline" : "btn-primary"}" type="button">${isAdded ? "從課表移除" : "加入我的課表"}</button>
-        <button id="detailCloseBtn" class="btn btn-secondary" type="button">關閉</button>
+        <button id="detailToggleBtn" class="btn ${isAdded ? "btn-danger-ghost" : "btn-primary"}" type="button">${isAdded ? "從課表移除" : "加入我的課表"}</button>
+        <button id="detailCloseBtn" class="btn btn-tonal" type="button">關閉</button>
       </div>
     `;
     document.getElementById("detailBackdrop").classList.remove("hidden");
@@ -584,12 +643,10 @@
   }
 
   function wireEvents() {
-    // Bottom nav
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.onclick = () => switchTab(btn.dataset.tab);
     });
 
-    // View toggle
     document.getElementById("btnViewDay").onclick = () => {
       state.viewMode = "day";
       persist();
@@ -601,7 +658,6 @@
       renderAll();
     };
 
-    // Theme toggle
     document.getElementById("themeToggle").onclick = () => {
       const order = ["auto", "light", "dark"];
       state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
@@ -611,7 +667,6 @@
       showToast(`主題：${labels[state.theme]}`);
     };
 
-    // Touch swipe on day view
     const swipeArea = document.getElementById("daySwipeArea");
     let touchX = null;
     swipeArea.addEventListener(
@@ -641,7 +696,6 @@
       { passive: true }
     );
 
-    // Search & filters
     const searchInput = document.getElementById("searchInput");
     const clearBtn = document.getElementById("clearSearchBtn");
     searchInput.oninput = () => {
@@ -686,13 +740,12 @@
       renderBrowseTab(getSelectedCourses());
     };
 
-    // Clear all
     document.getElementById("clearAllBtn").onclick = () => {
       if (state.selectedIds.length === 0) {
         showToast("目前課表已經是空的");
         return;
       }
-      if (window.confirm("確定要清空目前課表嗎？（不影響你的畢業追蹤勾選紀錄）")) {
+      if (window.confirm("確定要清空目前課表嗎？（不影響畢業追蹤勾選紀錄）")) {
         state.selectedIds = [];
         persist();
         renderAll();
@@ -700,7 +753,6 @@
       }
     };
 
-    // Export / Import
     document.getElementById("exportBtn").onclick = () => {
       Storage.exportJson(state);
       showToast("已匯出 JSON 備份檔");
@@ -722,15 +774,14 @@
         renderAll();
         showToast(
           res.droppedCount > 0
-            ? `已匯入 ${res.selectedIds.length} 門課（略過 ${res.droppedCount} 筆無效課號）`
-            : `已匯入 ${res.selectedIds.length} 門課`
+            ? `已匯入 ${res.selectedIds.length} 門（略過 ${res.droppedCount} 筆無效課號）`
+            : `已匯入 ${res.selectedIds.length} 門`
         );
       } catch (err) {
         showToast(`匯入失敗：${err.message}`);
       }
     };
 
-    // Manual credits
     const mcMap = {
       mcGenEd: "genEd",
       mcDeptElective: "deptElective",
@@ -745,7 +796,6 @@
       };
     }
 
-    // Modal backdrop close & ESC
     document.getElementById("detailBackdrop").onclick = (e) => {
       if (e.target.id === "detailBackdrop") closeDetail();
     };

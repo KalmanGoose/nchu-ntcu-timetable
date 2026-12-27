@@ -1,5 +1,5 @@
 /* Service Worker for offline PWA timetable viewing */
-const CACHE_NAME = "nchu-ntcu-tt-1152-v1";
+const CACHE_NAME = "nchu-ntcu-tt-1152-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -44,7 +44,7 @@ self.addEventListener("fetch", (event) => {
           return res;
         })
         .catch(() => cached);
-      return cached || networkFetch;
+      return networkFetch || cached;
     })
   );
 });

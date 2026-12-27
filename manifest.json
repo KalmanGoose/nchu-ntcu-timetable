@@ -4,8 +4,8 @@
   "description": "純本機儲存、零個資上傳的 115-2 跨校排課與衝堂檢查工具",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f4f6f8",
-  "theme_color": "#0f766e",
+  "background_color": "#F6F4EF",
+  "theme_color": "#2F6F4E",
   "lang": "zh-Hant-TW",
   "icons": [
     {
