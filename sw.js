@@ -1,12 +1,14 @@
 /* Service Worker: Network-First so updates apply immediately; offline fallback to cache */
-const CACHE_NAME = "nchu-ntcu-tt-1152-v9";
+const CACHE_NAME = "nchu-ntcu-tt-1152-v10";
 const ASSETS = [
   "./",
   "./index.html",
   "./css/style.css",
   "./js/storage.js",
+  "./js/i18n.js",
   "./js/schedule.js",
   "./js/scheduler.js",
+  "./js/ics.js",
   "./js/app.js",
   "./data/periods.json",
   "./data/nchu-1152-courses.json",

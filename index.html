@@ -25,29 +25,40 @@
           <div class="eyebrow">115-2 SPRING · LOCAL ONLY</div>
           <h1 class="app-title">雙校課表</h1>
         </div>
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="切換深淺色主題" title="切換主題">
-          <span id="themeIcon" class="icon-slot" aria-hidden="true"></span>
-        </button>
+        <div class="header-actions">
+          <button id="langToggle" class="pill-btn" type="button" aria-label="Switch language">EN</button>
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="切換深淺色主題" title="切換主題">
+            <span id="themeIcon" class="icon-slot" aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
-      <div class="header-stats">
-        <div class="stat-pill total">
-          <strong id="hdrTotal">0</strong>
-          <span>學分</span>
+      <div class="header-stats-row">
+        <div class="header-stats">
+          <div class="stat-pill total">
+            <strong id="hdrTotal">0</strong>
+            <span data-i18n="creditsUnit">學分</span>
+          </div>
+          <div class="stat-pill nchu">
+            <span class="dot"></span>
+            <span data-i18n="nchu">中興</span>
+            <strong id="hdrNchu">0</strong>
+          </div>
+          <div class="stat-pill ntcu">
+            <span class="dot"></span>
+            <span data-i18n="ntcu">中教大</span>
+            <strong id="hdrNtcu">0</strong>
+          </div>
+          <div id="hdrConflict" class="stat-pill conflict hidden">
+            <span class="dot"></span>
+            <span data-i18n="conflict">衝堂</span>
+            <strong id="hdrConflictCount">0</strong>
+          </div>
         </div>
-        <div class="stat-pill nchu">
-          <span class="dot"></span>
-          <span>中興</span>
-          <strong id="hdrNchu">0</strong>
-        </div>
-        <div class="stat-pill ntcu">
-          <span class="dot"></span>
-          <span>中教大</span>
-          <strong id="hdrNtcu">0</strong>
-        </div>
-        <div id="hdrConflict" class="stat-pill conflict hidden">
-          <span class="dot"></span>
-          <span>衝堂</span>
-          <strong id="hdrConflictCount">0</strong>
+        <div class="palette-dots" id="hdrPalettes" role="group" aria-label="Palette">
+          <button class="pal-dot active" type="button" data-palette="botanical" title="Botanical"></button>
+          <button class="pal-dot" type="button" data-palette="ocean" title="Ocean"></button>
+          <button class="pal-dot" type="button" data-palette="sunset" title="Sunset"></button>
+          <button class="pal-dot" type="button" data-palette="minimal" title="Minimal"></button>
         </div>
       </div>
     </header>
@@ -210,17 +221,33 @@
 
         <div class="card">
           <div class="card-head">
-            <h2>本機備份與還原</h2>
+            <h2 data-i18n="paletteTitle">介面風格</h2>
           </div>
-          <p class="muted-note">匯出 JSON 至你的裝置，換手機或清除快取前可自行還原，全程不經過任何伺服器。</p>
+          <div class="palette-grid" id="creditsPaletteGrid">
+            <button class="pal-card active" type="button" data-palette="botanical"><span class="pal-swatch p-botanical"></span><span data-i18n="palBotanical">森林</span></button>
+            <button class="pal-card" type="button" data-palette="ocean"><span class="pal-swatch p-ocean"></span><span data-i18n="palOcean">深海</span></button>
+            <button class="pal-card" type="button" data-palette="sunset"><span class="pal-swatch p-sunset"></span><span data-i18n="palSunset">落日</span></button>
+            <button class="pal-card" type="button" data-palette="minimal"><span class="pal-swatch p-minimal"></span><span data-i18n="palMinimal">極簡</span></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="backupTitle">行事曆與本機備份</h2>
+          </div>
+          <p class="muted-note" data-i18n="backupNote">可一鍵匯出 .ics 匯入 Google / Apple 行事曆，或用 JSON 備份還原，全程不經伺服器。</p>
+          <button id="exportIcsBtn" class="btn btn-primary btn-block" type="button" style="margin-bottom:8px">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span data-i18n="exportIcs">匯出 .ics 行事曆</span>
+          </button>
           <div class="btn-row">
             <button id="exportBtn" class="btn btn-tonal" type="button">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              匯出 JSON
+              <span data-i18n="exportJson">匯出 JSON</span>
             </button>
             <label class="btn btn-tonal file-btn">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              匯入 JSON
+              <span data-i18n="importJson">匯入 JSON</span>
               <input id="importInput" type="file" accept="application/json,.json" hidden />
             </label>
           </div>
@@ -337,7 +364,16 @@
 
       <div class="auto-form">
         <div class="auto-group">
-          <span class="auto-label">主修系所與年級（第 1 層自動帶入必修，剩下塞選修）</span>
+          <span class="auto-label" data-i18n="autoAlgoLabel">排課演算法</span>
+          <div id="autoAlgo" class="chip-row">
+            <button class="chip active" type="button" data-val="beam" data-i18n="algoBeam">束搜尋 Beam</button>
+            <button class="chip" type="button" data-val="csp" data-i18n="algoCsp">必修回溯 CSP</button>
+            <button class="chip" type="button" data-val="greedy" data-i18n="algoGreedy">快速貪婪 Greedy</button>
+          </div>
+        </div>
+
+        <div class="auto-group">
+          <span class="auto-label" data-i18n="autoMajorLabel">主修系所與年級（第 1 層自動帶入必修，剩下塞選修）</span>
           <div class="dept-select-row">
             <select id="autoMajorDept" class="compact-select" aria-label="主修系所">
               <option value="">不指定（依關鍵字與選修排）</option>
@@ -404,9 +440,14 @@
 
         <div class="auto-switches">
           <label class="switch-label">
+            <input id="autoTransitBuffer" type="checkbox" checked />
+            <span class="switch-ui"></span>
+            <span data-i18n="swTransit">跨校 ≥ 30 分鐘通勤緩衝</span>
+          </label>
+          <label class="switch-label">
             <input id="autoEnforceCross" type="checkbox" checked />
             <span class="switch-ui"></span>
-            <span>嚴守跨校 ≤ 6 學分且 ≤ 1/3</span>
+            <span data-i18n="swCross">嚴守跨校 ≤ 6 學分且 ≤ 1/3</span>
           </label>
           <label class="switch-label">
             <input id="autoExcludeDone" type="checkbox" checked />
@@ -433,8 +474,10 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="./js/storage.js"></script>
+  <script src="./js/i18n.js"></script>
   <script src="./js/schedule.js"></script>
   <script src="./js/scheduler.js"></script>
+  <script src="./js/ics.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>

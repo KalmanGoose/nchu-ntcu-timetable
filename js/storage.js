@@ -17,6 +17,9 @@
         pe: "",
       },
       theme: "auto", // auto | light | dark
+      palette: "botanical", // botanical | ocean | sunset | minimal
+      lang: "zh", // zh | en
+      algorithm: "beam", // beam | csp | greedy
       viewMode: "week", // week (default) | day
       activeDay: 1,
       migratedWeekDefault: true,

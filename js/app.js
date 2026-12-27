@@ -4,6 +4,10 @@
 
   const Storage = window.TimetableStorage;
   const MathUtil = window.TimetableMath;
+  const I18n = window.TimetableI18n;
+  const tr = (key) => I18n.t(state.lang || "zh", key);
+  const cName = (course) => I18n.courseDisplayName(course, state.lang || "zh");
+  const cCampus = (campus) => I18n.campusName(campus, state.lang || "zh");
 
   const ICONS = {
     pin: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
@@ -46,9 +50,9 @@
   function renderNoteTagsHtml(n) {
     const tags = [];
     const sOpt = SWEET_OPTIONS.find((x) => x.val === n.sweet);
-    if (sOpt) tags.push(`<span class="tag ${sOpt.cls}">${sOpt.label}</span>`);
+    if (sOpt) tags.push(`<span class="tag ${sOpt.cls}">${I18n.STRINGS[state.lang || "zh"].sweetOpts[sOpt.val]}</span>`);
     const wOpt = WORKLOAD_OPTIONS.find((x) => x.val === n.workload);
-    if (wOpt) tags.push(`<span class="tag ${wOpt.cls}">${wOpt.label}</span>`);
+    if (wOpt) tags.push(`<span class="tag ${wOpt.cls}">${I18n.STRINGS[state.lang || "zh"].workOpts[wOpt.val]}</span>`);
     return tags.join("");
   }
 
@@ -107,6 +111,99 @@
     toastTimer = setTimeout(() => el.classList.add("hidden"), 2300);
   }
 
+  function applyPalette() {
+    const pal = state.palette || "botanical";
+    document.documentElement.setAttribute("data-palette", pal);
+    document.querySelectorAll("[data-palette]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.palette === pal);
+    });
+  }
+
+  function applyLanguage() {
+    const lang = state.lang || "zh";
+    document.documentElement.lang = lang === "en" ? "en" : "zh-Hant-TW";
+    const langBtn = document.getElementById("langToggle");
+    if (langBtn) langBtn.textContent = lang === "en" ? "中" : "EN";
+
+    // Update elements with data-i18n
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.dataset.i18n;
+      const mapPal = { palBotanical: "botanical", palOcean: "ocean", palSunset: "sunset", palMinimal: "minimal" };
+      if (mapPal[k]) {
+        el.textContent = I18n.STRINGS[lang].palettes[mapPal[k]];
+      } else {
+        el.textContent = tr(k);
+      }
+    });
+
+    // Sync key static UI controls
+    const setTxt = (sel, txt) => {
+      const el = document.querySelector(sel);
+      if (el) el.textContent = txt;
+    };
+    setTxt(".eyebrow", tr("eyebrow"));
+    setTxt(".app-title", tr("appTitle"));
+    setTxt("#btnViewWeek", tr("viewWeek"));
+    setTxt("#btnViewDay", tr("viewDay"));
+    setTxt('.nav-btn[data-tab="schedule"] .nav-label', tr("navSchedule"));
+    setTxt('.nav-btn[data-tab="browse"] .nav-label', tr("navBrowse"));
+    setTxt('.nav-btn[data-tab="credits"] .nav-label', tr("navCredits"));
+    const autoBtn = document.getElementById("openAutoSchedBtn");
+    if (autoBtn && autoBtn.lastChild) autoBtn.lastChild.textContent = ` ${tr("autoBtn")}`;
+    const sIn = document.getElementById("searchInput");
+    if (sIn) sIn.placeholder = tr("searchPlaceholder");
+    setTxt("#resetFiltersBtn", tr("resetFilters"));
+    setTxt("#clearAllBtn", tr("clearAll"));
+    setTxt("#runAutoBtn", tr("runAuto"));
+    setTxt("#rerollAutoBtn", tr("rerollAuto"));
+    setTxt("#autoTitle", tr("autoTitle"));
+    setTxt("#filterSchool [data-val='all']", tr("allSchools"));
+    setTxt("#filterSchool [data-val='nchu']", tr("nchu"));
+    setTxt("#filterSchool [data-val='ntcu']", tr("ntcu"));
+    setTxt("#filterDay [data-val='all']", tr("allDays"));
+    setTxt("#filterType [data-val='all']", tr("allTypes"));
+    setTxt("#filterType [data-val='必修']", tr("required"));
+    setTxt("#filterType [data-val='選修']", tr("elective"));
+    const dArr = I18n.STRINGS[lang].dayShort;
+    [1, 2, 3, 4, 5].forEach((d) => setTxt(`#filterDay [data-val='${d}']`, dArr[d]));
+    const gs = document.getElementById("filterGradeSelect");
+    if (gs) {
+      gs.options[0].textContent = tr("allGrades");
+      for (let i = 1; i <= 4; i++) gs.options[i].textContent = I18n.STRINGS[lang].gradeNames[i];
+      gs.options[5].textContent = tr("gradeOther");
+    }
+    const amg = document.getElementById("autoMajorGrade");
+    if (amg) {
+      amg.options[0].textContent = tr("allGrades");
+      for (let i = 1; i <= 4; i++) amg.options[i].textContent = I18n.STRINGS[lang].gradeNames[i];
+    }
+    setTxt("#autoSchool [data-val='ntcu']", tr("prefNtcu"));
+    setTxt("#autoSchool [data-val='balanced']", tr("prefBalanced"));
+    setTxt("#autoSchool [data-val='nchu']", tr("prefNchu"));
+    setTxt("#autoBands [data-val='morning']", tr("bandMorning"));
+    setTxt("#autoBands [data-val='afternoon']", tr("bandAfternoon"));
+    setTxt("#autoBands [data-val='evening']", tr("bandEvening"));
+    setTxt("#autoAvoid [data-val='early8']", tr("avoidEarly8"));
+    setTxt("#autoAvoid [data-val='day1']", tr("avoidDay1"));
+    setTxt("#autoAvoid [data-val='day5']", tr("avoidDay5"));
+    const autoSub = document.querySelector("#autoBackdrop .auto-head .muted-note");
+    if (autoSub) autoSub.textContent = tr("autoSub");
+    const autoEnfSpan = document.querySelector("#autoEnforceCross + .switch-ui + span");
+    if (autoEnfSpan) autoEnfSpan.textContent = tr("swCross");
+    const autoDoneSpan = document.querySelector("#autoExcludeDone + .switch-ui + span");
+    if (autoDoneSpan) autoDoneSpan.textContent = tr("swDone");
+    const autoKeepSpan = document.querySelector("#autoKeepCurrent + .switch-ui + span");
+    if (autoKeepSpan) autoKeepSpan.textContent = tr("swKeep");
+    const hideCompSpan = document.querySelector("#hideCompletedToggle + .switch-ui + span");
+    if (hideCompSpan) hideCompSpan.textContent = tr("hideDone");
+    const hideConfSpan = document.querySelector("#hideConflictToggle + .switch-ui + span");
+    if (hideConfSpan) hideConfSpan.textContent = tr("hideConflict");
+    setTxt(".swipe-hint", tr("swipeHint"));
+    setTxt(".hero-stats-card .card-head h2", tr("creditsDistTitle"));
+    setTxt(".total-row .label", tr("totalLabel"));
+    setTxt(".ratio-label-row span", tr("ratioLabel"));
+  }
+
   function applyTheme() {
     const root = document.documentElement;
     if (state.theme === "light" || state.theme === "dark") {
@@ -125,22 +222,20 @@
 
   function schoolTag(course) {
     const cls = course.school === "nchu" ? "tag-nchu" : "tag-ntcu";
-    const label = course.school === "nchu" ? "中興" : "中教大";
+    const label = course.school === "nchu" ? tr("nchu") : tr("ntcu");
     return `<span class="tag ${cls}">${label}</span>`;
   }
 
   function extraTags(course) {
     const parts = [schoolTag(course)];
     parts.push(`<span class="tag tag-neutral">${esc(course.dept)}</span>`);
-    parts.push(`<span class="tag tag-neutral">${esc(course.required)} · ${esc(course.credits)} 學分</span>`);
-    if (course.level === "碩士班") {
-      parts.push(`<span class="tag tag-warning">碩班</span>`);
-    }
+    const reqLbl = course.required === "必修" ? tr("required") : tr("elective");
+    parts.push(`<span class="tag tag-neutral">${reqLbl} · ${esc(course.credits)} ${tr("creditsUnit")}</span>`);
     if (course.lang && (course.lang.includes("EMI") || course.lang.includes("全英") || course.lang === "英")) {
       parts.push(`<span class="tag tag-warning">EMI</span>`);
     }
     if (isCompletedCourse(course)) {
-      parts.push(`<span class="tag tag-done">已修過</span>`);
+      parts.push(`<span class="tag tag-done">${tr("tagDone")}</span>`);
     }
     return parts.join("");
   }
@@ -206,6 +301,8 @@
     dayView.classList.toggle("hidden", isWeek);
     weekView.classList.toggle("hidden", !isWeek);
 
+    const dNames = I18n.STRINGS[state.lang || "zh"].days;
+    const dShorts = I18n.STRINGS[state.lang || "zh"].dayShort;
     const banner = document.getElementById("scheduleConflictBanner");
     if (conflicts.pairs.length > 0) {
       const firstPair = conflicts.pairs[0];
@@ -213,10 +310,15 @@
       const items = conflicts.pairs
         .map(
           (p) =>
-            `${esc(p.a.name)} ↔ ${esc(p.b.name)}（${MathUtil.DAY_LABELS[p.hits[0].day]}）`
+            `${esc(cName(p.a))} ↔ ${esc(cName(p.b))}（${dNames[p.hits[0].day]}）`
         )
         .join("；");
-      banner.innerHTML = `${ICONS.alert}<div><strong>偵測到 ${conflicts.pairs.length} 組衝堂：</strong>${items} <button type="button" data-jump-day="${jumpDay}">查看${MathUtil.DAY_LABELS[jumpDay]}</button></div>`;
+      const prefix =
+        state.lang === "en"
+          ? `${conflicts.pairs.length} conflict(s): `
+          : `偵測到 ${conflicts.pairs.length} 組衝堂：`;
+      const jumpLbl = state.lang === "en" ? `View ${dNames[jumpDay]}` : `查看${dNames[jumpDay]}`;
+      banner.innerHTML = `${ICONS.alert}<div><strong>${prefix}</strong>${items} <button type="button" data-jump-day="${jumpDay}">${jumpLbl}</button></div>`;
       banner.classList.remove("hidden");
       const jumpBtn = banner.querySelector("[data-jump-day]");
       if (jumpBtn) {
@@ -261,7 +363,7 @@
           })
           .join("");
         return `<button class="day-pill ${state.activeDay === d ? "active" : ""} ${hasConf ? "has-conflict" : ""}" type="button" data-day="${d}">
-          <span class="day-char">${MathUtil.DAY_SHORT[d]}</span>
+          <span class="day-char">${dShorts[d]}</span>
           <span class="day-dots">${dots || '<span class="mini-dot" style="opacity:0"></span>'}</span>
         </button>`;
       })
@@ -277,16 +379,16 @@
     const dayHead = document.getElementById("dayHeader");
     const items = dayBuckets[state.activeDay] || [];
     const dayCredits = items.reduce((acc, it) => acc + (Number(it.course.credits) || 0), 0);
-    dayHead.innerHTML = `<h2>${MathUtil.DAY_LABELS[state.activeDay]}</h2><span>${items.length ? `${items.length} 堂 · ${dayCredits} 學分` : "無排課"}</span>`;
+    dayHead.innerHTML = `<h2>${dNames[state.activeDay]}</h2><span>${items.length ? `${items.length} ${state.lang === "en" ? "classes" : "堂"} · ${dayCredits} ${tr("creditsUnit")}` : tr("dayEmptyTitle")}</span>`;
 
     const dayListEl = document.getElementById("daySwipeArea");
     if (selected.length === 0) {
       dayListEl.innerHTML = `
         <div class="empty-state">
           <div class="empty-icon">${ICONS.calendarEmpty}</div>
-          <h3>課表目前是空的</h3>
-          <p>前往「找課」挑選課程，或先載入一組公開課號範例測試跨校衝堂與學分比例。</p>
-          <button class="btn btn-primary btn-block" type="button" id="emptyGoBrowse" style="margin-bottom:10px">去「找課」挑課程</button>
+          <h3>${tr("emptyTitle")}</h3>
+          <p>${tr("emptyDesc")}</p>
+          <button class="btn btn-primary btn-block" type="button" id="emptyGoBrowse" style="margin-bottom:10px">${tr("emptyBrowse")}</button>
           <div id="emptyPresets" class="preset-list" style="margin-bottom:0"></div>
         </div>`;
       document.getElementById("emptyGoBrowse").onclick = () => switchTab("browse");
@@ -295,8 +397,8 @@
       dayListEl.innerHTML = `
         <div class="empty-state">
           <div class="empty-icon">${ICONS.calendarEmpty}</div>
-          <h3>${MathUtil.DAY_LABELS[state.activeDay]}沒有課</h3>
-          <p>好好休息，或左右滑動看看其他天的安排。</p>
+          <h3>${dNames[state.activeDay]} ${tr("dayEmptyTitle")}</h3>
+          <p>${tr("dayEmptyDesc")}</p>
         </div>`;
     } else {
       dayListEl.innerHTML = items
@@ -305,41 +407,42 @@
             (x) => x.day === state.activeDay
           );
           const confHtml = cConflicts.length
-            ? `<div class="slot-conflict-note">${ICONS.alert}<span>衝堂：${cConflicts
-                .map((x) => `${esc(x.other.name)}（${x.time}）`)
+            ? `<div class="slot-conflict-note">${ICONS.alert}<span>${tr("conflict")}：${cConflicts
+                .map((x) => `${esc(cName(x.other))}（${x.time}）`)
                 .join("、")}</span></div>`
             : "";
           const roomText = course.room
-            ? `${esc(course.room)}${course.campus ? " · " + esc(course.campus) : ""}`
-            : "教室未定";
+            ? `${esc(course.room)}${course.campus ? " · " + esc(cCampus(course.campus)) : ""}`
+            : state.lang === "en" ? "Room TBD" : "教室未定";
           const cNote = getCourseNote(course.id);
           const noteTags = renderNoteTagsHtml(cNote);
           const hasNote = hasAnyCourseNote(course.id);
           const noteBarHtml = `
             <div class="slot-note-bar">
               <div class="slot-note-top">
-                <div class="badges">${noteTags || `<span class="tag tag-neutral">尚未註記</span>`}</div>
-                <button class="note-edit-btn" type="button" data-note-id="${esc(course.id)}">${ICONS.note}<span>${hasNote ? "編輯註記" : "＋ 註記"}</span></button>
+                <div class="badges">${noteTags || `<span class="tag tag-neutral">${tr("noNoteYet")}</span>`}</div>
+                <button class="note-edit-btn" type="button" data-note-id="${esc(course.id)}">${ICONS.note}<span>${hasNote ? tr("editNote") : tr("addNote")}</span></button>
               </div>
               ${cNote.note && cNote.note.trim() ? `<p class="slot-note-text">${esc(cNote.note.trim())}</p>` : ""}
             </div>`;
+          const reqLbl = course.required === "必修" ? tr("required") : tr("elective");
           return `
             <div class="t-row">
               <div class="t-rail">
                 <div>
                   <div class="t-start">${iv.start}</div>
-                  <div class="t-period">${esc(iv.periodLabel)} 節</div>
+                  <div class="t-period">${esc(iv.periodLabel)}${state.lang === "en" ? "" : " 節"}</div>
                 </div>
                 <div class="t-end">${iv.end}</div>
               </div>
               <article class="slot-card ${course.school} ${cConflicts.length ? "conflict" : ""}" data-course-id="${esc(course.id)}">
                 <div class="slot-top">
-                  <div class="badges">${schoolTag(course)}<span class="tag tag-neutral">${esc(course.required)} · ${esc(course.credits)} 學分</span></div>
+                  <div class="badges">${schoolTag(course)}<span class="tag tag-neutral">${reqLbl} · ${esc(course.credits)} ${tr("creditsUnit")}</span></div>
                 </div>
-                <h3 class="slot-title">${esc(course.name)}</h3>
+                <h3 class="slot-title">${esc(cName(course))}</h3>
                 <div class="meta-row">
                   <span class="meta-item">${ICONS.pin}${roomText}</span>
-                  <span class="meta-item">${ICONS.user}${esc(course.instructor || "待聘")}</span>
+                  <span class="meta-item">${ICONS.user}${esc(course.instructor || "TBD")}</span>
                 </div>
                 ${confHtml}
                 ${noteBarHtml}
@@ -384,7 +487,7 @@
     const PX_PER_MIN = HOUR_PX / 60;
 
     const headers = `<div class="week-head"></div>${[1, 2, 3, 4, 5]
-      .map((d) => `<div class="week-head">${MathUtil.DAY_SHORT[d]}</div>`)
+      .map((d) => `<div class="week-head">${I18n.STRINGS[state.lang || "zh"].dayShort[d]}</div>`)
       .join("")}`;
 
     const hourMarks = [];
@@ -427,7 +530,7 @@
             const noteDot = hasAnyCourseNote(p.course.id) ? `<span class="week-note-dot" title="已有註記"></span>` : "";
             return `<div class="week-block ${p.course.school} ${isConf ? "conflict" : ""}" style="top:${top}px;height:${height}px;left:calc(${leftPct}% + 2px);width:calc(${wPct}% - 4px);" data-course-id="${esc(p.course.id)}" title="${esc(p.course.name)} ${p.iv.start}-${p.iv.end}">
               ${noteDot}
-              <span class="week-block-name">${esc(p.course.name)}</span>
+              <span class="week-block-name">${esc(cName(p.course))}</span>
               <span class="week-block-room">${esc(p.course.room || "")}</span>
             </div>`;
           })
@@ -497,18 +600,24 @@
   function renderBrowseTab(selected) {
     const filtered = allCourses.filter((c) => courseMatchesFilters(c, selected));
     const shown = filtered.slice(0, visibleLimit);
-    document.getElementById("browseCount").textContent = `顯示 ${shown.length} / ${filtered.length} 門（共 ${allCourses.length} 門）`;
+    document.getElementById("browseCount").textContent =
+      state.lang === "en"
+        ? `Showing ${shown.length} / ${filtered.length} (${allCourses.length} total)`
+        : `顯示 ${shown.length} / ${filtered.length} 門（共 ${allCourses.length} 門）`;
 
     const loadMoreBtn = document.getElementById("loadMoreBtn");
     if (loadMoreBtn) {
       const remain = filtered.length - shown.length;
       loadMoreBtn.classList.toggle("hidden", remain <= 0);
-      loadMoreBtn.textContent = `載入更多課程（還有 ${remain} 門）`;
+      loadMoreBtn.textContent =
+        state.lang === "en"
+          ? `${tr("loadMore")} (${remain} left)`
+          : `${tr("loadMore")}（還有 ${remain} 門）`;
     }
 
     const listEl = document.getElementById("courseList");
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="empty-state"><h3>找不到符合條件的課程</h3><p>試試換個關鍵字或放寬篩選條件。</p></div>`;
+      listEl.innerHTML = `<div class="empty-state"><h3>${tr("noResultsTitle")}</h3><p>${tr("noResultsDesc")}</p></div>`;
       return;
     }
 
@@ -522,18 +631,18 @@
         const timeStr = MathUtil.formatCourseTime(c, periodsMeta);
         const btnCls = isAdded ? "added" : wouldConf.length ? "would-conflict" : "";
         const btnHtml = isAdded
-          ? `${ICONS.check}<span>已選</span>`
+          ? `${ICONS.check}<span>${tr("btnAdded")}</span>`
           : wouldConf.length
-          ? `${ICONS.alert}<span>衝堂</span>`
-          : `${ICONS.plus}<span>加入</span>`;
+          ? `${ICONS.alert}<span>${tr("btnConflict")}</span>`
+          : `${ICONS.plus}<span>${tr("btnAdd")}</span>`;
         return `
           <article class="course-item ${isAdded ? "selected" : ""} ${isDone && !isAdded ? "is-completed" : ""}">
             <div class="course-item-main" data-detail-id="${esc(c.id)}">
               <div class="badges">${extraTags(c)}</div>
-              <h3 class="course-name">${esc(c.name)}</h3>
+              <h3 class="course-name">${esc(cName(c))}</h3>
               <div class="course-sub">
                 <div class="course-sub-line">${ICONS.clock}<span>${esc(timeStr)}</span></div>
-                <div class="course-sub-line">${ICONS.pin}<span>${esc(c.room || "未定")}${c.campus ? " · " + esc(c.campus) : ""} · ${esc(c.instructor || "待聘")}</span></div>
+                <div class="course-sub-line">${ICONS.pin}<span>${esc(c.room || "TBD")}${c.campus ? " · " + esc(cCampus(c.campus)) : ""} · ${esc(c.instructor || "TBD")}</span></div>
                 ${c.note ? `<div class="course-note">${esc(c.note)}</div>` : ""}
               </div>
             </div>
@@ -734,35 +843,36 @@
       .join("");
 
     const cNote = getCourseNote(c.id);
+    const curLang = state.lang || "zh";
     const sweetChips = SWEET_OPTIONS.map(
-      (o) => `<button class="chip ${cNote.sweet === o.val ? "active" : ""}" type="button" data-sweet-val="${o.val}">${o.label}</button>`
+      (o) => `<button class="chip ${cNote.sweet === o.val ? "active" : ""}" type="button" data-sweet-val="${o.val}">${I18n.STRINGS[curLang].sweetOpts[o.val]}</button>`
     ).join("");
     const workChips = WORKLOAD_OPTIONS.map(
-      (o) => `<button class="chip ${cNote.workload === o.val ? "active" : ""}" type="button" data-work-val="${o.val}">${o.label}</button>`
+      (o) => `<button class="chip ${cNote.workload === o.val ? "active" : ""}" type="button" data-work-val="${o.val}">${I18n.STRINGS[curLang].workOpts[o.val]}</button>`
     ).join("");
 
     document.getElementById("detailBody").innerHTML = `
       <div class="badges">${extraTags(c)}</div>
-      <h2 id="detailTitle" class="detail-title">${esc(c.name)}</h2>
-      <p class="detail-en">${esc(c.nameEn || "")}</p>
+      <h2 id="detailTitle" class="detail-title">${esc(cName(c))}</h2>
+      <p class="detail-en">${esc(curLang === "en" ? c.name : c.nameEn || "")}</p>
       ${confHtml}
       <div class="note-editor" id="noteEditorBox">
-        <div class="note-editor-head">個人課程註記<span>僅存此裝置本機</span></div>
+        <div class="note-editor-head">${tr("noteEditorTitle")}<span>${tr("noteEditorSub")}</span></div>
         <div class="auto-group">
-          <span class="auto-label">甜度</span>
+          <span class="auto-label">${tr("noteSweetLabel")}</span>
           <div class="chip-row" id="noteSweetGroup">${sweetChips}</div>
         </div>
         <div class="auto-group">
-          <span class="auto-label">涼度／作業量</span>
+          <span class="auto-label">${tr("noteWorkLabel")}</span>
           <div class="chip-row" id="noteWorkGroup">${workChips}</div>
         </div>
-        <textarea id="noteTextarea" class="note-textarea" placeholder="例如：不點名、作業簡單、期中開書、分組輕鬆…">${esc(cNote.note || "")}</textarea>
-        <button id="saveNoteBtn" class="btn btn-tonal btn-block" type="button">儲存註記</button>
+        <textarea id="noteTextarea" class="note-textarea" placeholder="${esc(tr("notePlaceholder"))}">${esc(cNote.note || "")}</textarea>
+        <button id="saveNoteBtn" class="btn btn-tonal btn-block" type="button">${tr("saveNote")}</button>
       </div>
       <dl class="detail-dl">${dlHtml}</dl>
       <div class="detail-actions">
-        <button id="detailToggleBtn" class="btn ${isAdded ? "btn-danger-ghost" : "btn-primary"}" type="button">${isAdded ? "從課表移除" : "加入我的課表"}</button>
-        <button id="detailCloseBtn" class="btn btn-tonal" type="button">關閉</button>
+        <button id="detailToggleBtn" class="btn ${isAdded ? "btn-danger-ghost" : "btn-primary"}" type="button">${isAdded ? tr("detailRemove") : tr("detailAdd")}</button>
+        <button id="detailCloseBtn" class="btn btn-tonal" type="button">${tr("close")}</button>
       </div>
     `;
     document.getElementById("detailBackdrop").classList.remove("hidden");
@@ -1063,6 +1173,37 @@
       }
     };
 
+    document.getElementById("langToggle").onclick = () => {
+      state.lang = state.lang === "en" ? "zh" : "en";
+      persist();
+      applyLanguage();
+      renderCollegeChips();
+      renderDeptSelect();
+      renderAll();
+      if (lastAutoPlans.length) runAutoSchedule();
+      showToast(state.lang === "en" ? "Language: English" : "語言：繁體中文");
+    };
+
+    document.querySelectorAll("[data-palette]").forEach((btn) => {
+      btn.onclick = () => {
+        state.palette = btn.dataset.palette;
+        persist();
+        applyPalette();
+        const label = I18n.STRINGS[state.lang || "zh"].palettes[state.palette] || state.palette;
+        showToast(`${tr("paletteTitle")}：${label}`);
+      };
+    });
+
+    document.getElementById("exportIcsBtn").onclick = () => {
+      const sel = getSelectedCourses();
+      if (!sel.length) {
+        showToast(state.lang === "en" ? "Schedule is empty" : "課表目前是空的");
+        return;
+      }
+      window.TimetableICS.downloadIcs(sel, periodsMeta);
+      showToast(state.lang === "en" ? "Exported .ics calendar" : "已匯出 .ics 行事曆檔");
+    };
+
     document.getElementById("exportBtn").onclick = () => {
       Storage.exportJson(state);
       showToast("已匯出 JSON 備份檔");
@@ -1133,13 +1274,16 @@
   function runAutoSchedule() {
     const Scheduler = window.TimetableScheduler;
     if (!Scheduler || !periodsMeta) return;
+    const algorithm = getActiveVals("autoAlgo")[0] || state.algorithm || "beam";
+    state.algorithm = algorithm;
+    persist();
     const majorDept = document.getElementById("autoMajorDept").value;
     const majorGrade = Number(document.getElementById("autoMajorGrade").value || 0);
     const targetCredits = Number(getActiveVals("autoCredits")[0] || 18);
     const schoolPref = getActiveVals("autoSchool")[0] || "balanced";
     const timeBands = getActiveVals("autoBands");
     if (!timeBands.length) {
-      showToast("請至少選一個允許時段");
+      showToast(state.lang === "en" ? "Pick at least one time band" : "請至少選一個允許時段");
       return;
     }
     const avoidVals = getActiveVals("autoAvoid");
@@ -1148,11 +1292,13 @@
     if (avoidVals.includes("day5")) avoidDays.push(5);
     const avoidEarly8 = avoidVals.includes("early8");
     const priorityKeywords = getActiveVals("autoKeywords");
+    const transitBuffer = document.getElementById("autoTransitBuffer").checked;
     const enforceCrossRules = document.getElementById("autoEnforceCross").checked;
     const excludeCompleted = document.getElementById("autoExcludeDone").checked;
     const keepCurrent = document.getElementById("autoKeepCurrent").checked;
 
     const res = Scheduler.generateSchedules(allCourses, periodsMeta, {
+      algorithm,
       majorDept,
       majorGrade,
       targetCredits,
@@ -1160,11 +1306,13 @@
       timeBands,
       avoidDays,
       avoidEarly8,
+      transitBuffer,
       enforceCrossRules,
       excludeCompleted,
       keepSelectedIds: keepCurrent ? state.selectedIds : [],
       priorityKeywords,
       completedMatcher: isCompletedCourse,
+      notesMap: state.courseNotes,
       seedOffset: autoSeed,
       maxResults: 3,
     });
@@ -1172,42 +1320,60 @@
     lastAutoPlans = res.plans;
     const out = document.getElementById("autoResults");
     if (!res.plans.length || res.plans[0].courses.length === 0) {
-      out.innerHTML = `<div class="alert-card warning">${ICONS.alert}<div>找不到符合條件的無衝堂組合（可試著放寬時段、取消避開日或取消跨校上限）。</div></div>`;
+      out.innerHTML = `<div class="alert-card warning">${ICONS.alert}<div>${esc(tr("noPlanWarn"))}</div></div>`;
       return;
     }
 
-    out.innerHTML = res.plans
-      .map((plan, idx) => {
-        const dayStr = plan.days.map((d) => `週${MathUtil.DAY_SHORT[d]}`).join("・") || "—";
-        const reqNote =
-          majorDept && plan.majorReqCount > 0
-            ? `｜含本系必修 ${plan.majorReqCount} 門`
-            : "";
-        const kwNote =
-          priorityKeywords.length > 0
-            ? `｜命中關鍵字 ${plan.matchedKeywords.length}/${priorityKeywords.length}`
-            : "";
-        const ratioNote = plan.crossOk ? "" : " · 超出跨校原則";
-        const chips = plan.courses
-          .slice()
-          .sort((a, b) => (a.slots[0]?.day || 9) - (b.slots[0]?.day || 9))
-          .map(
-            (c) =>
-              `<span class="tag ${c.school === "nchu" ? "tag-nchu" : "tag-ntcu"}">${esc(c.name)} (${esc(c.credits)})</span>`
-          )
-          .join("");
-        return `
-          <div class="auto-plan-card">
-            <div class="auto-plan-head">
-              <div class="auto-plan-title">方案 ${idx + 1} · ${plan.totalCredits} 學分</div>
-              <span class="tag tag-neutral">中興 ${plan.nchuCredits} ＋ 中教大 ${plan.ntcuCredits}</span>
-            </div>
-            <div class="auto-plan-meta">上課 ${plan.dayCount} 天（${dayStr}）${reqNote}${kwNote}${ratioNote}</div>
-            <div class="auto-plan-courses">${chips}</div>
-            <button class="btn btn-primary btn-block" type="button" data-apply-plan="${idx}">套用此課表</button>
-          </div>`;
-      })
-      .join("");
+    const algoNames = { beam: "Beam Search", csp: "CSP + MRV", greedy: "Greedy" };
+    const perfLine = `<div class="algo-perf">${algoNames[res.algorithm] || res.algorithm} · ${res.elapsedMs} ms · BigInt Bitmask</div>`;
+    const isEn = state.lang === "en";
+
+    out.innerHTML =
+      perfLine +
+      res.plans
+        .map((plan, idx) => {
+          const dArr = I18n.STRINGS[isEn ? "en" : "zh"].dayShort;
+          const dayStr = plan.days.map((d) => (isEn ? dArr[d] : `週${dArr[d]}`)).join("・") || "—";
+          const reqNote =
+            majorDept && plan.majorReqCount > 0
+              ? isEn
+                ? ` · ${plan.majorReqCount} req`
+                : `｜含本系必修 ${plan.majorReqCount} 門`
+              : "";
+          const gapNote =
+            plan.gapMinutes > 0
+              ? isEn
+                ? ` · idle ${plan.gapMinutes}m`
+                : `｜空堂 ${plan.gapMinutes} 分`
+              : isEn
+              ? " · compact"
+              : "｜無長空堂";
+          const kwNote =
+            priorityKeywords.length > 0
+              ? isEn
+                ? ` · kw ${plan.matchedKeywords.length}/${priorityKeywords.length}`
+                : `｜命中關鍵字 ${plan.matchedKeywords.length}/${priorityKeywords.length}`
+              : "";
+          const chips = plan.courses
+            .slice()
+            .sort((a, b) => (a.slots[0]?.day || 9) - (b.slots[0]?.day || 9))
+            .map(
+              (c) =>
+                `<span class="tag ${c.school === "nchu" ? "tag-nchu" : "tag-ntcu"}">${esc(cName(c))} (${esc(c.credits)})</span>`
+            )
+            .join("");
+          return `
+            <div class="auto-plan-card">
+              <div class="auto-plan-head">
+                <div class="auto-plan-title">${isEn ? `Plan ${idx + 1}` : `方案 ${idx + 1}`} · ${plan.totalCredits} ${tr("creditsUnit")}</div>
+                <span class="tag tag-neutral">${tr("nchu")} ${plan.nchuCredits} ＋ ${tr("ntcu")} ${plan.ntcuCredits}</span>
+              </div>
+              <div class="auto-plan-meta">${isEn ? `${plan.dayCount} days` : `上課 ${plan.dayCount} 天`}（${dayStr}）${reqNote}${kwNote}${gapNote}</div>
+              <div class="auto-plan-courses">${chips}</div>
+              <button class="btn btn-primary btn-block" type="button" data-apply-plan="${idx}">${esc(tr("applyPlan"))}</button>
+            </div>`;
+        })
+        .join("");
 
     out.querySelectorAll("[data-apply-plan]").forEach((btn) => {
       btn.onclick = () => {
@@ -1233,8 +1399,11 @@
       if (e.target.id === "autoBackdrop") closeAuto();
     };
 
-    // Single-select chip groups
-    for (const id of ["autoCredits", "autoSchool"]) {
+    // Single-select chip groups (restore saved algorithm)
+    document.querySelectorAll("#autoAlgo .chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.val === (state.algorithm || "beam"));
+    });
+    for (const id of ["autoAlgo", "autoCredits", "autoSchool"]) {
       const grp = document.getElementById(id);
       grp.querySelectorAll(".chip").forEach((c) => {
         c.onclick = () => {
@@ -1264,9 +1433,11 @@
 
   async function init() {
     applyTheme();
+    applyPalette();
+    applyLanguage();
     wireEvents();
     try {
-      const ver = "20261228-v9";
+      const ver = "20261228-v10";
       const [periodsRes, nchuRes, ntcuRes, compRes] = await Promise.all([
         fetch(`./data/periods.json?v=${ver}`, { cache: "no-store" }),
         fetch(`./data/nchu-1152-courses.json?v=${ver}`, { cache: "no-store" }),
