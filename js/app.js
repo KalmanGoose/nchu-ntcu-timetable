@@ -1018,11 +1018,12 @@
     applyTheme();
     wireEvents();
     try {
+      const ver = "20261228-v7";
       const [periodsRes, nchuRes, ntcuRes, compRes] = await Promise.all([
-        fetch("./data/periods.json"),
-        fetch("./data/nchu-1152-courses.json"),
-        fetch("./data/ntcu-1152.json"),
-        fetch("./data/completed-names.json").catch(() => null),
+        fetch(`./data/periods.json?v=${ver}`, { cache: "no-store" }),
+        fetch(`./data/nchu-1152-courses.json?v=${ver}`, { cache: "no-store" }),
+        fetch(`./data/ntcu-1152.json?v=${ver}`, { cache: "no-store" }),
+        fetch(`./data/completed-names.json?v=${ver}`, { cache: "no-store" }).catch(() => null),
       ]);
       periodsMeta = await periodsRes.json();
       const nchuData = await nchuRes.json();
