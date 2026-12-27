@@ -3,13 +3,24 @@
   "school": "ntcu",
   "source": "國立臺中教育大學開課資訊查詢系統（公開資料）",
   "fetchedDate": "2026-12-27",
-  "count": 61,
+  "countsByDept": {
+    "AIB": 23,
+    "ACC": 23,
+    "AID": 7,
+    "BBA": 5,
+    "BBM": 7,
+    "BIM": 3
+  },
+  "count": 68,
   "courses": [
     {
       "id": "ntcu:AIB10060:1",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 1,
       "className": "國企一甲",
@@ -42,8 +53,11 @@
     {
       "id": "ntcu:AIB10210:3",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 1,
       "className": "國企一甲",
@@ -76,8 +90,11 @@
     {
       "id": "ntcu:AIB20020:4",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 1,
       "className": "國企一甲",
@@ -110,8 +127,11 @@
     {
       "id": "ntcu:AIB10080:1",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "國企二甲",
@@ -144,8 +164,11 @@
     {
       "id": "ntcu:AIB10120:2",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "國企二甲",
@@ -178,8 +201,11 @@
     {
       "id": "ntcu:AIB20080:3",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "國企二甲",
@@ -212,8 +238,11 @@
     {
       "id": "ntcu:AIB20170:4",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "國企二甲",
@@ -246,8 +275,11 @@
     {
       "id": "ntcu:AIB20180:5",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "國企二甲",
@@ -280,8 +312,11 @@
     {
       "id": "ntcu:AIB20560:7",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "國企二甲",
@@ -314,8 +349,11 @@
     {
       "id": "ntcu:AIB20700:9",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "國企二甲",
@@ -348,8 +386,11 @@
     {
       "id": "ntcu:AIB20350:10",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "國企二甲",
@@ -382,8 +423,11 @@
     {
       "id": "ntcu:ZCM10060:11",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "國企二甲",
@@ -416,8 +460,11 @@
     {
       "id": "ntcu:AIB10150:1",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 3,
       "className": "國企三甲",
@@ -450,8 +497,11 @@
     {
       "id": "ntcu:AIB20140:2",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 3,
       "className": "國企三甲",
@@ -484,8 +534,11 @@
     {
       "id": "ntcu:AIB20230:3",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 3,
       "className": "國企三甲",
@@ -518,8 +571,11 @@
     {
       "id": "ntcu:AIB20250:4",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 3,
       "className": "國企三甲",
@@ -552,8 +608,11 @@
     {
       "id": "ntcu:AIB20610:7",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 3,
       "className": "國企三甲",
@@ -586,8 +645,11 @@
     {
       "id": "ntcu:AIB20540:8",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 3,
       "className": "國企三甲",
@@ -620,8 +682,11 @@
     {
       "id": "ntcu:AIB20420:9",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 3,
       "className": "國企三甲",
@@ -654,8 +719,11 @@
     {
       "id": "ntcu:AIB20270:1",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 4,
       "className": "國企四甲",
@@ -688,8 +756,11 @@
     {
       "id": "ntcu:AIB20280:2",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 4,
       "className": "國企四甲",
@@ -722,8 +793,11 @@
     {
       "id": "ntcu:AIB20210:3",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 4,
       "className": "國企四甲",
@@ -756,8 +830,11 @@
     {
       "id": "ntcu:AIB20580:4",
       "school": "ntcu",
-      "dept": "國際企業學系",
+      "dept": "國企系",
       "deptCode": "AIB",
+      "deptTags": [
+        "AIB"
+      ],
       "level": "學士班",
       "grade": 4,
       "className": "國企四甲",
@@ -790,8 +867,11 @@
     {
       "id": "ntcu:ACC10340:1",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 1,
       "className": "文創一甲",
@@ -824,8 +904,11 @@
     {
       "id": "ntcu:ACC10460:2",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 1,
       "className": "文創一甲",
@@ -858,8 +941,11 @@
     {
       "id": "ntcu:ACC20790:3",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 1,
       "className": "文創一甲",
@@ -892,8 +978,11 @@
     {
       "id": "ntcu:ACC20760:4",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 1,
       "className": "文創一甲",
@@ -926,8 +1015,11 @@
     {
       "id": "ntcu:ACC40110:5",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 1,
       "className": "文創一甲",
@@ -960,8 +1052,11 @@
     {
       "id": "ntcu:ACC20550:6",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 1,
       "className": "文創一甲",
@@ -994,8 +1089,11 @@
     {
       "id": "ntcu:ACC10500:1",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "文創二甲",
@@ -1028,8 +1126,11 @@
     {
       "id": "ntcu:ACC21060:2",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "文創二甲",
@@ -1062,8 +1163,11 @@
     {
       "id": "ntcu:ACC21070:3",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "文創二甲",
@@ -1096,8 +1200,11 @@
     {
       "id": "ntcu:ACC20690:4",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "文創二甲",
@@ -1130,8 +1237,11 @@
     {
       "id": "ntcu:ACC20440:5",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "文創二甲",
@@ -1164,8 +1274,11 @@
     {
       "id": "ntcu:ACC21020:6",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "文創二甲",
@@ -1198,8 +1311,11 @@
     {
       "id": "ntcu:ACC20570:7",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 2,
       "className": "文創二甲",
@@ -1232,8 +1348,11 @@
     {
       "id": "ntcu:ACC10540:1",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 3,
       "className": "文創三甲",
@@ -1266,8 +1385,11 @@
     {
       "id": "ntcu:ACC20890:2",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 3,
       "className": "文創三甲",
@@ -1300,8 +1422,11 @@
     {
       "id": "ntcu:ACC20340:3",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 3,
       "className": "文創三甲",
@@ -1334,8 +1459,11 @@
     {
       "id": "ntcu:ACC20540:4",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 3,
       "className": "文創三甲",
@@ -1368,8 +1496,11 @@
     {
       "id": "ntcu:ACC20490:5",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 3,
       "className": "文創三甲",
@@ -1402,8 +1533,11 @@
     {
       "id": "ntcu:ACC20640:6",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 3,
       "className": "文創三甲",
@@ -1436,8 +1570,11 @@
     {
       "id": "ntcu:ACC10440:1",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 4,
       "className": "文創四甲",
@@ -1468,8 +1605,11 @@
     {
       "id": "ntcu:ACC10580:2",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 4,
       "className": "文創四甲",
@@ -1502,8 +1642,11 @@
     {
       "id": "ntcu:ACC10580:3",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 4,
       "className": "文創四甲",
@@ -1536,8 +1679,11 @@
     {
       "id": "ntcu:ACC20950:4",
       "school": "ntcu",
-      "dept": "文創設計與營運學系",
+      "dept": "文創系",
       "deptCode": "ACC",
+      "deptTags": [
+        "ACC"
+      ],
       "level": "學士班",
       "grade": 4,
       "className": "文創四甲",
@@ -1568,10 +1714,268 @@
       "note": "限文創系學生修課"
     },
     {
+      "id": "ntcu:AID00040:1",
+      "school": "ntcu",
+      "dept": "全校不分系",
+      "deptCode": "AID",
+      "deptTags": [
+        "AID"
+      ],
+      "level": "學士班",
+      "grade": 1,
+      "className": "全校不分系一甲",
+      "code": "AID00040",
+      "serial": "1",
+      "name": "專長學習討論與輔導(一)",
+      "nameEn": "Specialized Study Discussion and Mentorship (I)",
+      "required": "必修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "7"
+          ]
+        }
+      ],
+      "timeRaw": "107",
+      "room": "R211智慧教室",
+      "campus": "英才校區（英才樓）",
+      "instructor": "吳文貴 李宜軒 阮孝齊 師培處待聘A 陳育瑮 賴秋琳 謝宗仁",
+      "category": "專門課程",
+      "capacity": "52/29",
+      "lang": "中文",
+      "note": "不開放外系選修"
+    },
+    {
+      "id": "ntcu:AID00050:2",
+      "school": "ntcu",
+      "dept": "全校不分系",
+      "deptCode": "AID",
+      "deptTags": [
+        "AID"
+      ],
+      "level": "學士班",
+      "grade": 1,
+      "className": "全校不分系一甲",
+      "code": "AID00050",
+      "serial": "2",
+      "name": "科技輔助自主學習理論與實務",
+      "nameEn": "Theory and Practice of Technology-Assisted Self-Regulated Learning",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "302 303 304",
+      "room": "R211智慧教室",
+      "campus": "英才校區（英才樓）",
+      "instructor": "陳志鴻",
+      "category": "專門課程",
+      "capacity": "52/29",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AID00060:3",
+      "school": "ntcu",
+      "dept": "全校不分系",
+      "deptCode": "AID",
+      "deptTags": [
+        "AID"
+      ],
+      "level": "學士班",
+      "grade": 1,
+      "className": "全校不分系一甲",
+      "code": "AID00060",
+      "serial": "3",
+      "name": "生成式人工智慧輔助程式設計",
+      "nameEn": "Generative Artificial Intelligence-Assisted Programming",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "406 407 408",
+      "room": "R211智慧教室",
+      "campus": "英才校區（英才樓）",
+      "instructor": "賴秋琳",
+      "category": "專門課程",
+      "capacity": "52/29",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AID10040:4",
+      "school": "ntcu",
+      "dept": "全校不分系",
+      "deptCode": "AID",
+      "deptTags": [
+        "AID"
+      ],
+      "level": "學士班",
+      "grade": 1,
+      "className": "全校不分系一甲",
+      "code": "AID10040",
+      "serial": "4",
+      "name": "新興科技教學應用",
+      "nameEn": "Emerging Technologies in Education",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "306 307 308",
+      "room": "R211智慧教室",
+      "campus": "英才校區（英才樓）",
+      "instructor": "賴秋琳",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AID00090:1",
+      "school": "ntcu",
+      "dept": "全校不分系",
+      "deptCode": "AID",
+      "deptTags": [
+        "AID"
+      ],
+      "level": "學士班",
+      "grade": 2,
+      "className": "全校不分系二甲",
+      "code": "AID00090",
+      "serial": "1",
+      "name": "專長學習討論與輔導(三)",
+      "nameEn": "Specialized Study Discussion and Mentorship (III)",
+      "required": "必修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "5"
+          ]
+        }
+      ],
+      "timeRaw": "305",
+      "room": "R210智慧教室",
+      "campus": "英才校區（英才樓）",
+      "instructor": "陳志鴻 葉川榮",
+      "category": "專門課程",
+      "capacity": "52/14",
+      "lang": "中文",
+      "note": "不開放外系選修"
+    },
+    {
+      "id": "ntcu:AID00100:2",
+      "school": "ntcu",
+      "dept": "全校不分系",
+      "deptCode": "AID",
+      "deptTags": [
+        "AID"
+      ],
+      "level": "學士班",
+      "grade": 2,
+      "className": "全校不分系二甲",
+      "code": "AID00100",
+      "serial": "2",
+      "name": "研究方法與學習分析",
+      "nameEn": "Research Methods and Learning Analytics",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "406 407 408",
+      "room": "R210智慧教室",
+      "campus": "英才校區（英才樓）",
+      "instructor": "陳志鴻",
+      "category": "專門課程",
+      "capacity": "52/14",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AID10020:3",
+      "school": "ntcu",
+      "dept": "全校不分系",
+      "deptCode": "AID",
+      "deptTags": [
+        "AID"
+      ],
+      "level": "學士班",
+      "grade": 2,
+      "className": "全校不分系二甲",
+      "code": "AID10020",
+      "serial": "3",
+      "name": "人工智慧與商業分析",
+      "nameEn": "Artificial Intelligence and Business Analytics",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "402 403 404",
+      "room": "R203智慧教室",
+      "campus": "英才校區（英才樓）",
+      "instructor": "張敦程",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
       "id": "ntcu:BBA00020:1",
       "school": "ntcu",
-      "dept": "事業經營管理研究所",
+      "dept": "事經所",
       "deptCode": "BBA",
+      "deptTags": [
+        "BBA"
+      ],
       "level": "碩士班",
       "grade": 1,
       "className": "事經所一甲",
@@ -1604,8 +2008,11 @@
     {
       "id": "ntcu:BBA00060:2",
       "school": "ntcu",
-      "dept": "事業經營管理研究所",
+      "dept": "事經所",
       "deptCode": "BBA",
+      "deptTags": [
+        "BBA"
+      ],
       "level": "碩士班",
       "grade": 1,
       "className": "事經所一甲",
@@ -1638,8 +2045,11 @@
     {
       "id": "ntcu:BBA00110:3",
       "school": "ntcu",
-      "dept": "事業經營管理研究所",
+      "dept": "事經所",
       "deptCode": "BBA",
+      "deptTags": [
+        "BBA"
+      ],
       "level": "碩士班",
       "grade": 1,
       "className": "事經所一甲",
@@ -1672,8 +2082,11 @@
     {
       "id": "ntcu:BBA00350:4",
       "school": "ntcu",
-      "dept": "事業經營管理研究所",
+      "dept": "事經所",
       "deptCode": "BBA",
+      "deptTags": [
+        "BBA"
+      ],
       "level": "碩士班",
       "grade": 1,
       "className": "事經所一甲",
@@ -1706,8 +2119,11 @@
     {
       "id": "ntcu:BBA00160:5",
       "school": "ntcu",
-      "dept": "事業經營管理研究所",
+      "dept": "事經所",
       "deptCode": "BBA",
+      "deptTags": [
+        "BBA"
+      ],
       "level": "碩士班",
       "grade": 1,
       "className": "事經所一甲",
@@ -1742,6 +2158,9 @@
       "school": "ntcu",
       "dept": "事經管碩士班",
       "deptCode": "BBM",
+      "deptTags": [
+        "BBM"
+      ],
       "level": "碩士班",
       "grade": 2,
       "className": "事經二甲",
@@ -1774,6 +2193,9 @@
       "school": "ntcu",
       "dept": "事經管碩士班",
       "deptCode": "BBM",
+      "deptTags": [
+        "BBM"
+      ],
       "level": "碩士班",
       "grade": 2,
       "className": "事經二甲",
@@ -1808,6 +2230,9 @@
       "school": "ntcu",
       "dept": "事經管碩士班",
       "deptCode": "BBM",
+      "deptTags": [
+        "BBM"
+      ],
       "level": "碩士班",
       "grade": 2,
       "className": "事經二甲",
@@ -1842,6 +2267,9 @@
       "school": "ntcu",
       "dept": "事經管碩士班",
       "deptCode": "BBM",
+      "deptTags": [
+        "BBM"
+      ],
       "level": "碩士班",
       "grade": 2,
       "className": "事經二甲",
@@ -1876,6 +2304,9 @@
       "school": "ntcu",
       "dept": "事經管碩士班",
       "deptCode": "BBM",
+      "deptTags": [
+        "BBM"
+      ],
       "level": "碩士班",
       "grade": 2,
       "className": "事經二甲",
@@ -1910,6 +2341,9 @@
       "school": "ntcu",
       "dept": "事經管碩士班",
       "deptCode": "BBM",
+      "deptTags": [
+        "BBM"
+      ],
       "level": "碩士班",
       "grade": 2,
       "className": "事經二甲",
@@ -1944,6 +2378,9 @@
       "school": "ntcu",
       "dept": "事經管碩士班",
       "deptCode": "BBM",
+      "deptTags": [
+        "BBM"
+      ],
       "level": "碩士班",
       "grade": 2,
       "className": "事經二甲",
@@ -1977,6 +2414,9 @@
       "school": "ntcu",
       "dept": "國際經營管理碩士學程",
       "deptCode": "BIM",
+      "deptTags": [
+        "BIM"
+      ],
       "level": "碩士班",
       "grade": 2,
       "className": "IMBA二Ａ",
@@ -2011,6 +2451,9 @@
       "school": "ntcu",
       "dept": "國際經營管理碩士學程",
       "deptCode": "BIM",
+      "deptTags": [
+        "BIM"
+      ],
       "level": "碩士班",
       "grade": 2,
       "className": "IMBA二Ａ",
@@ -2044,6 +2487,9 @@
       "school": "ntcu",
       "dept": "國際經營管理碩士學程",
       "deptCode": "BIM",
+      "deptTags": [
+        "BIM"
+      ],
       "level": "碩士班",
       "grade": 2,
       "className": "IMBA二Ａ",

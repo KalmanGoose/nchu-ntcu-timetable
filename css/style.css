@@ -686,6 +686,25 @@ button, input, select {
 .tag-warning { background: var(--warning-soft); color: var(--warning); }
 .tag-danger { background: var(--danger-soft); color: var(--danger); }
 .tag-neutral { background: var(--bg-subtle); color: var(--text-secondary); }
+.tag-done { background: var(--surface-muted); color: var(--text-tertiary); border: 1px solid var(--line-strong); }
+
+.switch-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 auto;
+}
+
+.completed-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.course-item.is-completed {
+  background: var(--surface-muted);
+  opacity: 0.82;
+}
 
 /* Week Overview Card */
 .week-card {
@@ -906,6 +925,8 @@ button, input, select {
 .filter-subrow {
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  row-gap: 8px;
 }
 
 .inline-chips {

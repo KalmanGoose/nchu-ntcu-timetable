@@ -24,16 +24,34 @@
   const filters = {
     query: "",
     school: "all",
+    dept: "all",
     level: "undergrad",
     day: "all",
     type: "all",
     hideConflicts: false,
+    hideCompleted: false,
   };
 
   let periodsMeta = null;
   let allCourses = [];
   let courseMap = new Map();
+  let completedNames = [];
+  let completedNormSet = new Set();
   let toastTimer = null;
+
+  function normalizeCourseName(str) {
+    return String(str || "")
+      .replace(/（/g, "(")
+      .replace(/）/g, ")")
+      .trim()
+      .replace(/\s+[A-Za-z0-9]$/, "")
+      .replace(/\s+/g, "")
+      .toLowerCase();
+  }
+
+  function isCompletedCourse(course) {
+    return completedNormSet.has(normalizeCourseName(course.name));
+  }
 
   function esc(str) {
     return String(str ?? "")
@@ -75,12 +93,16 @@
 
   function extraTags(course) {
     const parts = [schoolTag(course)];
+    parts.push(`<span class="tag tag-neutral">${esc(course.dept)}</span>`);
     parts.push(`<span class="tag tag-neutral">${esc(course.required)} · ${esc(course.credits)} 學分</span>`);
     if (course.level === "碩士班") {
       parts.push(`<span class="tag tag-warning">碩班</span>`);
     }
     if (course.lang && (course.lang.includes("EMI") || course.lang.includes("全英") || course.lang === "英")) {
       parts.push(`<span class="tag tag-warning">EMI</span>`);
+    }
+    if (isCompletedCourse(course)) {
+      parts.push(`<span class="tag tag-done">已修過</span>`);
     }
     return parts.join("");
   }
@@ -348,6 +370,14 @@
 
   function courseMatchesFilters(course, selected) {
     if (filters.school !== "all" && course.school !== filters.school) return false;
+    if (filters.dept !== "all") {
+      if (filters.dept === "GRAD") {
+        if (!(course.school === "ntcu" && course.level === "碩士班")) return false;
+      } else {
+        const tags = Array.isArray(course.deptTags) ? course.deptTags : [course.deptCode];
+        if (!tags.includes(filters.dept)) return false;
+      }
+    }
     if (filters.level === "undergrad" && course.level === "碩士班") return false;
     if (filters.level === "grad" && course.level !== "碩士班") return false;
     if (filters.type !== "all" && course.required !== filters.type) return false;
@@ -371,6 +401,9 @@
         .toLowerCase();
       if (!hay.includes(q)) return false;
     }
+    if (filters.hideCompleted && isCompletedCourse(course) && !state.selectedIds.includes(course.id)) {
+      return false;
+    }
     if (filters.hideConflicts && !state.selectedIds.includes(course.id)) {
       if (MathUtil.findConflictsWithSelection(course, selected, periodsMeta).length > 0) {
         return false;
@@ -392,6 +425,7 @@
     listEl.innerHTML = filtered
       .map((c) => {
         const isAdded = state.selectedIds.includes(c.id);
+        const isDone = isCompletedCourse(c);
         const wouldConf = isAdded
           ? []
           : MathUtil.findConflictsWithSelection(c, selected, periodsMeta);
@@ -403,7 +437,7 @@
           ? `${ICONS.alert}<span>衝堂</span>`
           : `${ICONS.plus}<span>加入</span>`;
         return `
-          <article class="course-item ${isAdded ? "selected" : ""}">
+          <article class="course-item ${isAdded ? "selected" : ""} ${isDone && !isAdded ? "is-completed" : ""}">
             <div class="course-item-main" data-detail-id="${esc(c.id)}">
               <div class="badges">${extraTags(c)}</div>
               <h3 class="course-name">${esc(c.name)}</h3>
@@ -489,6 +523,15 @@
 
     renderPresetButtons(document.getElementById("presetButtons"), "data-preset");
 
+    const cnSub = document.getElementById("completedCountSub");
+    const cnList = document.getElementById("completedNamesList");
+    if (cnSub && cnList) {
+      cnSub.textContent = `共 ${completedNames.length} 筆課名`;
+      cnList.innerHTML = completedNames
+        .map((n) => `<span class="tag tag-done">${esc(n)}</span>`)
+        .join("");
+    }
+
     const reqList = periodsMeta.referenceRequired || [];
     const checklistEl = document.getElementById("requiredChecklist");
     checklistEl.innerHTML = reqList
@@ -558,6 +601,8 @@
     renderAll();
     if (conf.length > 0) {
       showToast(`已加入（與 ${conf[0].other.name} 衝堂）`);
+    } else if (isCompletedCourse(course)) {
+      showToast(`已加入（提醒：名稱與避重清單重複）`);
     } else {
       showToast(`已加入「${course.name}」`);
     }
@@ -710,9 +755,14 @@
       renderBrowseTab(getSelectedCourses());
     };
     bindChipGroup("filterSchool", "school");
+    bindChipGroup("filterDept", "dept");
     bindChipGroup("filterLevel", "level");
     bindChipGroup("filterDay", "day");
     bindChipGroup("filterType", "type");
+    document.getElementById("hideCompletedToggle").onchange = (e) => {
+      filters.hideCompleted = e.target.checked;
+      renderBrowseTab(getSelectedCourses());
+    };
     document.getElementById("hideConflictToggle").onchange = (e) => {
       filters.hideConflicts = e.target.checked;
       renderBrowseTab(getSelectedCourses());
@@ -720,15 +770,19 @@
     document.getElementById("resetFiltersBtn").onclick = () => {
       filters.query = "";
       filters.school = "all";
+      filters.dept = "all";
       filters.level = "undergrad";
       filters.day = "all";
       filters.type = "all";
       filters.hideConflicts = false;
+      filters.hideCompleted = false;
       searchInput.value = "";
       clearBtn.classList.add("hidden");
       document.getElementById("hideConflictToggle").checked = false;
+      document.getElementById("hideCompletedToggle").checked = false;
       for (const [id, def] of [
         ["filterSchool", "all"],
+        ["filterDept", "all"],
         ["filterLevel", "undergrad"],
         ["filterDay", "all"],
         ["filterType", "all"],
@@ -808,14 +862,20 @@
     applyTheme();
     wireEvents();
     try {
-      const [periodsRes, nchuRes, ntcuRes] = await Promise.all([
+      const [periodsRes, nchuRes, ntcuRes, compRes] = await Promise.all([
         fetch("./data/periods.json"),
-        fetch("./data/nchu-1152-n01g.json"),
+        fetch("./data/nchu-1152-courses.json"),
         fetch("./data/ntcu-1152.json"),
+        fetch("./data/completed-names.json").catch(() => null),
       ]);
       periodsMeta = await periodsRes.json();
       const nchuData = await nchuRes.json();
       const ntcuData = await ntcuRes.json();
+      if (compRes && compRes.ok) {
+        const compData = await compRes.json();
+        completedNames = Array.isArray(compData.names) ? compData.names : [];
+        completedNormSet = new Set(completedNames.map(normalizeCourseName));
+      }
       allCourses = [...ntcuData.courses, ...nchuData.courses];
       courseMap = new Map(allCourses.map((c) => [c.id, c]));
       renderAll();

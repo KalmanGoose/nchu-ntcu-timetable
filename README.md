@@ -17,8 +17,9 @@
 
 擷取日期：2026-12-27
 
-- **國立中興大學** 創新產業經營進修學士學位學程（N01G，29 門）：[中興大學課程查詢系統](https://onepiece.nchu.edu.tw/cofsys/plsql/crseqry_home)
-- **國立臺中教育大學** 管理學院（學士班國企系／文創系，及碩士班事經所／事經管碩／國際經營管理碩，61 門）：[中教大開課資訊查詢系統](https://ecs.ntcu.edu.tw/pub/TchSchedule_Search.aspx)
+- **國立中興大學**（120 門去重公開課程）：創新產業經營進修學士學位學程（N01G）、管理學院（C20）、企管系（U23）、行銷系（U44）、資管系（U29）、資工系（U56）、TAICA 跨校聯盟課程（[中興大學課程查詢系統](https://onepiece.nchu.edu.tw/cofsys/plsql/crseqry_home)）
+- **國立臺中教育大學**（68 門公開課程）：國企系（AIB）、文創系（ACC）、全校不分系（AID），及碩士班事經所（BBA）／事經管碩（BBM）／國際經營管理碩（BIM）（[中教大開課資訊查詢系統](https://ecs.ntcu.edu.tw/pub/TchSchedule_Search.aspx)）
+- **避重課名清單**：`data/completed-names.json` 僅收錄純課程名稱（20 筆），用於介面自動標記避免重複選課，不含任何系所、學期、分數或個人識別資訊。
 
 > 實際開課時間、教室、名額、選課資格與跨校學分費規範，請以各校最新公告為準。
 

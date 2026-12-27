@@ -96,10 +96,24 @@
           <div class="chip-row" id="filterSchool">
             <button class="chip active" type="button" data-val="all">全部學校</button>
             <button class="chip" type="button" data-val="ntcu">中教大</button>
-            <button class="chip" type="button" data-val="nchu">中興創經</button>
+            <button class="chip" type="button" data-val="nchu">中興</button>
+          </div>
+          <div class="chip-row" id="filterDept">
+            <button class="chip active" type="button" data-val="all">全部系所</button>
+            <button class="chip" type="button" data-val="N01G">創經</button>
+            <button class="chip" type="button" data-val="C20">管院</button>
+            <button class="chip" type="button" data-val="U23">企管</button>
+            <button class="chip" type="button" data-val="U44">行銷</button>
+            <button class="chip" type="button" data-val="U29">資管</button>
+            <button class="chip" type="button" data-val="U56">資工</button>
+            <button class="chip" type="button" data-val="TAICA">TAICA</button>
+            <button class="chip" type="button" data-val="AIB">國企</button>
+            <button class="chip" type="button" data-val="ACC">文創</button>
+            <button class="chip" type="button" data-val="AID">中教大不分系</button>
+            <button class="chip" type="button" data-val="GRAD">中教大碩班</button>
           </div>
           <div class="chip-row" id="filterLevel">
-            <button class="chip active" type="button" data-val="undergrad">學士／進修</button>
+            <button class="chip active" type="button" data-val="undergrad">學士／進修／TAICA</button>
             <button class="chip" type="button" data-val="all">含碩士班</button>
             <button class="chip" type="button" data-val="grad">僅碩士班</button>
           </div>
@@ -117,11 +131,18 @@
               <button class="chip" type="button" data-val="必修">必修</button>
               <button class="chip" type="button" data-val="選修">選修</button>
             </div>
-            <label class="switch-label">
-              <input id="hideConflictToggle" type="checkbox" />
-              <span class="switch-ui"></span>
-              <span>隱藏衝堂</span>
-            </label>
+            <div class="switch-group">
+              <label class="switch-label">
+                <input id="hideCompletedToggle" type="checkbox" />
+                <span class="switch-ui"></span>
+                <span>隱藏已修</span>
+              </label>
+              <label class="switch-label">
+                <input id="hideConflictToggle" type="checkbox" />
+                <span class="switch-ui"></span>
+                <span>隱藏衝堂</span>
+              </label>
+            </div>
           </div>
         </div>
 
@@ -206,6 +227,20 @@
             </label>
           </div>
         </div>
+
+        <details class="card accordion">
+          <summary class="accordion-head">
+            <div class="accordion-title-wrap">
+              <span>避重課名清單（僅列課名）</span>
+              <span id="completedCountSub" class="accordion-sub">載入中…</span>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="accordion-body">
+            <p class="muted-note">僅列出課名供「找課」自動標記避重，不顯示任何系所、學期或評分資訊。</p>
+            <div id="completedNamesList" class="completed-pills"></div>
+          </div>
+        </details>
 
         <details class="card accordion">
           <summary class="accordion-head">
