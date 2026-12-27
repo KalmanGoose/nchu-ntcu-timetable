@@ -1747,6 +1747,29 @@ button, input, select {
   flex: 1;
 }
 
+.dept-select-row {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 8px;
+}
+
+.compact-select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+  box-shadow: var(--shadow-xs);
+}
+
+.compact-select:focus {
+  border-color: var(--nchu);
+}
+
 .auto-btn {
   display: inline-flex;
   align-items: center;

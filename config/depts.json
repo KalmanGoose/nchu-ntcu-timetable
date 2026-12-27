@@ -1,0 +1,73 @@
+{
+  "semester": "115-2",
+  "colleges": [
+    { "id": "mgmt", "school": "nchu", "name": "管理學院（含創經）" },
+    { "id": "eecs", "school": "nchu", "name": "電資學院" },
+    { "id": "eng", "school": "nchu", "name": "工學院" },
+    { "id": "sci", "school": "nchu", "name": "理學院" },
+    { "id": "life", "school": "nchu", "name": "生命科學院" },
+    { "id": "agr", "school": "nchu", "name": "農資學院" },
+    { "id": "taica", "school": "nchu", "name": "TAICA 跨校聯盟" },
+    { "id": "ntcu", "school": "ntcu", "name": "中教大（學士班）" }
+  ],
+  "nchu": [
+    { "code": "N01G", "name": "創經學程", "college": "mgmt", "career": "N", "level": "進修學士班" },
+    { "code": "C20", "name": "管理學院", "college": "mgmt", "career": "U", "level": "學士班" },
+    { "code": "U21", "name": "財金系", "college": "mgmt", "career": "U", "level": "學士班" },
+    { "code": "U23", "name": "企管系", "college": "mgmt", "career": "U", "level": "學士班" },
+    { "code": "U28", "name": "會計系", "college": "mgmt", "career": "U", "level": "學士班" },
+    { "code": "U29", "name": "資管系", "college": "mgmt", "career": "U", "level": "學士班" },
+    { "code": "U44", "name": "行銷系", "college": "mgmt", "career": "U", "level": "學士班" },
+
+    { "code": "U56", "name": "資工系", "college": "eecs", "career": "U", "level": "學士班" },
+    { "code": "U64A", "name": "電機系A", "college": "eecs", "career": "U", "level": "學士班" },
+    { "code": "U64B", "name": "電機系B", "college": "eecs", "career": "U", "level": "學士班" },
+    { "code": "U64F", "name": "電資學士班", "college": "eecs", "career": "U", "level": "學士班" },
+
+    { "code": "C60", "name": "工學院", "college": "eng", "career": "U", "level": "學士班" },
+    { "code": "U60G", "name": "智慧創意工程", "college": "eng", "career": "U", "level": "學士班" },
+    { "code": "U61A", "name": "機械系A", "college": "eng", "career": "U", "level": "學士班" },
+    { "code": "U61B", "name": "機械系B", "college": "eng", "career": "U", "level": "學士班" },
+    { "code": "U62A", "name": "土木系A", "college": "eng", "career": "U", "level": "學士班" },
+    { "code": "U62B", "name": "土木系B", "college": "eng", "career": "U", "level": "學士班" },
+    { "code": "U63", "name": "環工系", "college": "eng", "career": "U", "level": "學士班" },
+    { "code": "U65", "name": "化工系", "college": "eng", "career": "U", "level": "學士班" },
+    { "code": "U66", "name": "材料系", "college": "eng", "career": "U", "level": "學士班" },
+
+    { "code": "U51", "name": "化學系", "college": "sci", "career": "U", "level": "學士班" },
+    { "code": "U53F", "name": "應數系（應數）", "college": "sci", "career": "U", "level": "學士班" },
+    { "code": "U53G", "name": "應數系（數據）", "college": "sci", "career": "U", "level": "學士班" },
+    { "code": "U54A", "name": "物理系（一般）", "college": "sci", "career": "U", "level": "學士班" },
+    { "code": "U54B", "name": "物理系（光電）", "college": "sci", "career": "U", "level": "學士班" },
+
+    { "code": "C80", "name": "生命科學院", "college": "life", "career": "U", "level": "學士班" },
+    { "code": "U52", "name": "生科系", "college": "life", "career": "U", "level": "學士班" },
+
+    { "code": "C30", "name": "農資學院", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U30F", "name": "景觀遊憩", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U30G", "name": "生物科技", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U30H", "name": "國際農企業", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U31", "name": "農藝系", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U32", "name": "園藝系", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U33A", "name": "森林系（林學）", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U33B", "name": "森林系（木材）", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U34", "name": "應經系", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U35", "name": "植病系", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U36", "name": "昆蟲系", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U37", "name": "動科系", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U38A", "name": "獸醫系A", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U38B", "name": "獸醫系B", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U39", "name": "土環系", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U40", "name": "生機系", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U42", "name": "水保系", "college": "agr", "career": "U", "level": "學士班" },
+    { "code": "U43", "name": "食生系", "college": "agr", "career": "U", "level": "學士班" },
+
+    { "code": "TAICA", "name": "TAICA", "college": "taica", "career": "ALL", "level": "跨校聯盟" }
+  ],
+  "ntcu": [
+    { "code": "AIB", "name": "國企系", "college": "ntcu", "level": "學士班" },
+    { "code": "ACC", "name": "文創系", "college": "ntcu", "level": "學士班" },
+    { "code": "AID", "name": "全校不分系", "college": "ntcu", "level": "學士班" },
+    { "code": "ACA", "name": "諮心系", "college": "ntcu", "level": "學士班" }
+  ]
+}

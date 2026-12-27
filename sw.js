@@ -1,5 +1,5 @@
-/* Service Worker: Network-First so updates to HTML/JS/JSON apply immediately, offline fallback to cache */
-const CACHE_NAME = "nchu-ntcu-tt-1152-v7";
+/* Service Worker: Network-First so updates apply immediately; offline fallback to cache */
+const CACHE_NAME = "nchu-ntcu-tt-1152-v8";
 const ASSETS = [
   "./",
   "./index.html",
@@ -40,7 +40,6 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   if (!event.request.url.startsWith(self.location.origin)) return;
 
-  // Network-first: always prefer fresh HTML/CSS/JS/data, fall back to cache when offline
   event.respondWith(
     fetch(event.request)
       .then((res) => {

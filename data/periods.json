@@ -2,11 +2,359 @@
   "semester": "115-2",
   "semesterLabel": "115 學年度第 2 學期（2027 春季）",
   "startDate": "2027-02-22",
+  "colleges": [
+    {
+      "id": "mgmt",
+      "school": "nchu",
+      "name": "管理學院（含創經）"
+    },
+    {
+      "id": "eecs",
+      "school": "nchu",
+      "name": "電資學院"
+    },
+    {
+      "id": "eng",
+      "school": "nchu",
+      "name": "工學院"
+    },
+    {
+      "id": "sci",
+      "school": "nchu",
+      "name": "理學院"
+    },
+    {
+      "id": "life",
+      "school": "nchu",
+      "name": "生命科學院"
+    },
+    {
+      "id": "agr",
+      "school": "nchu",
+      "name": "農資學院"
+    },
+    {
+      "id": "taica",
+      "school": "nchu",
+      "name": "TAICA 跨校聯盟"
+    },
+    {
+      "id": "ntcu",
+      "school": "ntcu",
+      "name": "中教大（學士班）"
+    }
+  ],
+  "depts": {
+    "nchu": [
+      {
+        "code": "N01G",
+        "name": "創經學程",
+        "college": "mgmt",
+        "level": "進修學士班"
+      },
+      {
+        "code": "C20",
+        "name": "管理學院",
+        "college": "mgmt",
+        "level": "學士班"
+      },
+      {
+        "code": "U21",
+        "name": "財金系",
+        "college": "mgmt",
+        "level": "學士班"
+      },
+      {
+        "code": "U23",
+        "name": "企管系",
+        "college": "mgmt",
+        "level": "學士班"
+      },
+      {
+        "code": "U28",
+        "name": "會計系",
+        "college": "mgmt",
+        "level": "學士班"
+      },
+      {
+        "code": "U29",
+        "name": "資管系",
+        "college": "mgmt",
+        "level": "學士班"
+      },
+      {
+        "code": "U44",
+        "name": "行銷系",
+        "college": "mgmt",
+        "level": "學士班"
+      },
+      {
+        "code": "U56",
+        "name": "資工系",
+        "college": "eecs",
+        "level": "學士班"
+      },
+      {
+        "code": "U64A",
+        "name": "電機系A",
+        "college": "eecs",
+        "level": "學士班"
+      },
+      {
+        "code": "U64B",
+        "name": "電機系B",
+        "college": "eecs",
+        "level": "學士班"
+      },
+      {
+        "code": "U64F",
+        "name": "電資學士班",
+        "college": "eecs",
+        "level": "學士班"
+      },
+      {
+        "code": "C60",
+        "name": "工學院",
+        "college": "eng",
+        "level": "學士班"
+      },
+      {
+        "code": "U60G",
+        "name": "智慧創意工程",
+        "college": "eng",
+        "level": "學士班"
+      },
+      {
+        "code": "U61A",
+        "name": "機械系A",
+        "college": "eng",
+        "level": "學士班"
+      },
+      {
+        "code": "U61B",
+        "name": "機械系B",
+        "college": "eng",
+        "level": "學士班"
+      },
+      {
+        "code": "U62A",
+        "name": "土木系A",
+        "college": "eng",
+        "level": "學士班"
+      },
+      {
+        "code": "U62B",
+        "name": "土木系B",
+        "college": "eng",
+        "level": "學士班"
+      },
+      {
+        "code": "U63",
+        "name": "環工系",
+        "college": "eng",
+        "level": "學士班"
+      },
+      {
+        "code": "U65",
+        "name": "化工系",
+        "college": "eng",
+        "level": "學士班"
+      },
+      {
+        "code": "U66",
+        "name": "材料系",
+        "college": "eng",
+        "level": "學士班"
+      },
+      {
+        "code": "U51",
+        "name": "化學系",
+        "college": "sci",
+        "level": "學士班"
+      },
+      {
+        "code": "U53F",
+        "name": "應數系（應數）",
+        "college": "sci",
+        "level": "學士班"
+      },
+      {
+        "code": "U53G",
+        "name": "應數系（數據）",
+        "college": "sci",
+        "level": "學士班"
+      },
+      {
+        "code": "U54A",
+        "name": "物理系（一般）",
+        "college": "sci",
+        "level": "學士班"
+      },
+      {
+        "code": "U54B",
+        "name": "物理系（光電）",
+        "college": "sci",
+        "level": "學士班"
+      },
+      {
+        "code": "C80",
+        "name": "生命科學院",
+        "college": "life",
+        "level": "學士班"
+      },
+      {
+        "code": "U52",
+        "name": "生科系",
+        "college": "life",
+        "level": "學士班"
+      },
+      {
+        "code": "C30",
+        "name": "農資學院",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U30F",
+        "name": "景觀遊憩",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U30G",
+        "name": "生物科技",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U30H",
+        "name": "國際農企業",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U31",
+        "name": "農藝系",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U32",
+        "name": "園藝系",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U33A",
+        "name": "森林系（林學）",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U33B",
+        "name": "森林系（木材）",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U34",
+        "name": "應經系",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U35",
+        "name": "植病系",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U36",
+        "name": "昆蟲系",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U37",
+        "name": "動科系",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U38A",
+        "name": "獸醫系A",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U38B",
+        "name": "獸醫系B",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U39",
+        "name": "土環系",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U40",
+        "name": "生機系",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U42",
+        "name": "水保系",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "U43",
+        "name": "食生系",
+        "college": "agr",
+        "level": "學士班"
+      },
+      {
+        "code": "TAICA",
+        "name": "TAICA",
+        "college": "taica",
+        "level": "跨校聯盟"
+      }
+    ],
+    "ntcu": [
+      {
+        "code": "AIB",
+        "name": "國企系",
+        "college": "ntcu",
+        "level": "學士班"
+      },
+      {
+        "code": "ACC",
+        "name": "文創系",
+        "college": "ntcu",
+        "level": "學士班"
+      },
+      {
+        "code": "AID",
+        "name": "全校不分系",
+        "college": "ntcu",
+        "level": "學士班"
+      },
+      {
+        "code": "ACA",
+        "name": "諮心系",
+        "college": "ntcu",
+        "level": "學士班"
+      }
+    ]
+  },
   "schools": {
     "nchu": {
       "name": "中興大學",
       "short": "中興",
-      "program": "創經學程／管理學院／企管／行銷／資管／資工／TAICA",
+      "program": "管理／電資／工／理／生科／農資／創經／TAICA",
       "sourceUrl": "https://onepiece.nchu.edu.tw/cofsys/plsql/crseqry_home",
       "periods": {
         "1": {
@@ -66,7 +414,7 @@
     "ntcu": {
       "name": "臺中教育大學",
       "short": "中教大",
-      "program": "國企／文創／全校不分系／諮商與應用心理／事經所",
+      "program": "國企／文創／全校不分系／諮商與應用心理（學士班）",
       "sourceUrl": "https://ecs.ntcu.edu.tw/pub/TchSchedule_Search.aspx",
       "periods": {
         "1": {
@@ -128,7 +476,7 @@
     {
       "id": "cross-mgmt-sample",
       "label": "跨校商管對照範例（10 門，含衝堂示範）",
-      "description": "公開課號組合：含中教大 5 門與中興創經 5 門常見商管課程，方便直接測試衝堂與學分規則。",
+      "description": "公開課號組合：含中教大 5 門與中興創經 5 門常見商管課程，方便測試衝堂與學分規則。",
       "courseIds": [
         "ntcu:AIB10210:3",
         "ntcu:AIB10150:1",

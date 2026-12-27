@@ -95,36 +95,24 @@
         <div class="filter-bar">
           <div class="chip-row" id="filterSchool">
             <button class="chip active" type="button" data-val="all">全部學校</button>
-            <button class="chip" type="button" data-val="ntcu">中教大</button>
             <button class="chip" type="button" data-val="nchu">中興</button>
+            <button class="chip" type="button" data-val="ntcu">中教大</button>
           </div>
-          <div class="chip-row" id="filterDept">
-            <button class="chip active" type="button" data-val="all">全部系所</button>
-            <button class="chip" type="button" data-val="N01G">創經</button>
-            <button class="chip" type="button" data-val="C20">管院</button>
-            <button class="chip" type="button" data-val="U23">企管</button>
-            <button class="chip" type="button" data-val="U44">行銷</button>
-            <button class="chip" type="button" data-val="U29">資管</button>
-            <button class="chip" type="button" data-val="U56">資工</button>
-            <button class="chip" type="button" data-val="TAICA">TAICA</button>
-            <button class="chip" type="button" data-val="AIB">國企</button>
-            <button class="chip" type="button" data-val="ACC">文創</button>
-            <button class="chip" type="button" data-val="AID">中教大不分系</button>
-            <button class="chip" type="button" data-val="ACA">諮商輔導</button>
-            <button class="chip" type="button" data-val="GRAD">中教大碩班</button>
+          <div class="chip-row" id="filterCollege">
+            <button class="chip active" type="button" data-val="all">全部學院</button>
           </div>
-          <div class="chip-row" id="filterLevel">
-            <button class="chip active" type="button" data-val="undergrad">學士／進修／TAICA</button>
-            <button class="chip" type="button" data-val="all">含碩士班</button>
-            <button class="chip" type="button" data-val="grad">僅碩士班</button>
-          </div>
-          <div class="chip-row" id="filterGrade">
-            <button class="chip active" type="button" data-val="all">不限年級</button>
-            <button class="chip" type="button" data-val="1">大一</button>
-            <button class="chip" type="button" data-val="2">大二</button>
-            <button class="chip" type="button" data-val="3">大三</button>
-            <button class="chip" type="button" data-val="4">大四</button>
-            <button class="chip" type="button" data-val="other">不分／大五</button>
+          <div class="dept-select-row">
+            <select id="filterDeptSelect" class="compact-select" aria-label="篩選系所">
+              <option value="all">全部系所</option>
+            </select>
+            <select id="filterGradeSelect" class="compact-select" aria-label="篩選年級">
+              <option value="all">不限年級</option>
+              <option value="1">大一</option>
+              <option value="2">大二</option>
+              <option value="3">大三</option>
+              <option value="4">大四</option>
+              <option value="other">不分／大五</option>
+            </select>
           </div>
           <div class="chip-row" id="filterDay">
             <button class="chip active" type="button" data-val="all">不限日</button>
@@ -161,6 +149,7 @@
         </div>
 
         <div id="courseList" class="course-list"></div>
+        <button id="loadMoreBtn" class="btn btn-tonal btn-block hidden" type="button" style="margin-top:12px">載入更多課程</button>
       </section>
 
       <!-- Tab 3: Credits & Tools -->
@@ -348,6 +337,22 @@
 
       <div class="auto-form">
         <div class="auto-group">
+          <span class="auto-label">主修系所與年級（第 1 層自動帶入必修，剩下塞選修）</span>
+          <div class="dept-select-row">
+            <select id="autoMajorDept" class="compact-select" aria-label="主修系所">
+              <option value="">不指定（依關鍵字與選修排）</option>
+            </select>
+            <select id="autoMajorGrade" class="compact-select" aria-label="年級">
+              <option value="0">不限年級</option>
+              <option value="1">大一</option>
+              <option value="2">大二</option>
+              <option value="3">大三</option>
+              <option value="4">大四</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="auto-group">
           <span class="auto-label">目標學分</span>
           <div id="autoCredits" class="chip-row">
             <button class="chip" type="button" data-val="12">12</button>
@@ -412,11 +417,6 @@
             <input id="autoKeepCurrent" type="checkbox" />
             <span class="switch-ui"></span>
             <span>保留目前已選課程並往上補</span>
-          </label>
-          <label class="switch-label">
-            <input id="autoExcludeGrad" type="checkbox" checked />
-            <span class="switch-ui"></span>
-            <span>排除碩士班</span>
           </label>
         </div>
 

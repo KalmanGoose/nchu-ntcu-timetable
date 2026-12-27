@@ -24,8 +24,8 @@
   const filters = {
     query: "",
     school: "all",
+    college: "all",
     dept: "all",
-    level: "undergrad",
     grade: "all",
     day: "all",
     type: "all",
@@ -33,6 +33,8 @@
     hideCompleted: false,
   };
 
+  const PAGE_SIZE = 40;
+  let visibleLimit = PAGE_SIZE;
   let autoSeed = 0;
   let lastAutoPlans = [];
 
@@ -374,24 +376,25 @@
 
   function courseMatchesFilters(course, selected) {
     if (filters.school !== "all" && course.school !== filters.school) return false;
-    if (filters.dept !== "all") {
-      if (filters.dept === "GRAD") {
-        if (!(course.school === "ntcu" && course.level === "碩士班")) return false;
-      } else {
-        const tags = Array.isArray(course.deptTags) ? course.deptTags : [course.deptCode];
-        if (!tags.includes(filters.dept)) return false;
-      }
+    if (filters.college !== "all") {
+      const cols = Array.isArray(course.colleges) ? course.colleges : [course.college];
+      if (!cols.includes(filters.college)) return false;
     }
-    if (filters.level === "undergrad" && course.level === "碩士班") return false;
-    if (filters.level === "grad" && course.level !== "碩士班") return false;
+    const dg = filters.dept !== "all" && course.deptGrades ? course.deptGrades[filters.dept] : null;
+    if (filters.dept !== "all") {
+      const tags = Array.isArray(course.deptTags) ? course.deptTags : [course.deptCode];
+      if (!tags.includes(filters.dept)) return false;
+    }
+    const effectiveGrade = dg ? dg.grade : course.grade;
+    const effectiveReq = dg ? dg.req : course.required;
     if (filters.grade !== "all") {
       if (filters.grade === "other") {
-        if (!(course.grade === 0 || course.grade >= 5)) return false;
+        if (!(effectiveGrade === 0 || effectiveGrade >= 5)) return false;
       } else {
-        if (Number(course.grade) !== Number(filters.grade)) return false;
+        if (Number(effectiveGrade) !== Number(filters.grade)) return false;
       }
     }
-    if (filters.type !== "all" && course.required !== filters.type) return false;
+    if (filters.type !== "all" && effectiveReq !== filters.type) return false;
     if (filters.day !== "all") {
       const targetDay = Number(filters.day);
       if (!(course.slots || []).some((s) => s.day === targetDay)) return false;
@@ -425,7 +428,15 @@
 
   function renderBrowseTab(selected) {
     const filtered = allCourses.filter((c) => courseMatchesFilters(c, selected));
-    document.getElementById("browseCount").textContent = `顯示 ${filtered.length} / ${allCourses.length} 門`;
+    const shown = filtered.slice(0, visibleLimit);
+    document.getElementById("browseCount").textContent = `顯示 ${shown.length} / ${filtered.length} 門（共 ${allCourses.length} 門）`;
+
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    if (loadMoreBtn) {
+      const remain = filtered.length - shown.length;
+      loadMoreBtn.classList.toggle("hidden", remain <= 0);
+      loadMoreBtn.textContent = `載入更多課程（還有 ${remain} 門）`;
+    }
 
     const listEl = document.getElementById("courseList");
     if (filtered.length === 0) {
@@ -433,7 +444,7 @@
       return;
     }
 
-    listEl.innerHTML = filtered
+    listEl.innerHTML = shown
       .map((c) => {
         const isAdded = state.selectedIds.includes(c.id);
         const isDone = isCompletedCourse(c);
@@ -686,13 +697,100 @@
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
+  function populateCatalogSelectors() {
+    if (!periodsMeta) return;
+    const colleges = periodsMeta.colleges || [];
+    const allDepts = [
+      ...(periodsMeta.depts?.nchu || []).map((d) => ({ ...d, school: "nchu" })),
+      ...(periodsMeta.depts?.ntcu || []).map((d) => ({ ...d, school: "ntcu" })),
+    ];
+
+    // 1. College filter chips
+    renderCollegeChips();
+
+    // 2. Dept select (filtered by school/college)
+    renderDeptSelect();
+
+    // 3. Auto-scheduler majorDept grouped select
+    const majorSel = document.getElementById("autoMajorDept");
+    if (majorSel) {
+      const groups = colleges
+        .filter((col) => col.id !== "taica")
+        .map((col) => {
+          const opts = allDepts
+            .filter((d) => d.college === col.id)
+            .map((d) => `<option value="${esc(d.code)}">${esc(d.name)}（${d.code}）</option>`)
+            .join("");
+          return `<optgroup label="${esc(col.name)}">${opts}</optgroup>`;
+        })
+        .join("");
+      majorSel.innerHTML = `<option value="">不指定（依關鍵字與選修排）</option>${groups}`;
+    }
+  }
+
+  function renderCollegeChips() {
+    const grp = document.getElementById("filterCollege");
+    if (!grp || !periodsMeta) return;
+    const cols = (periodsMeta.colleges || []).filter(
+      (c) => filters.school === "all" || c.school === filters.school
+    );
+    grp.innerHTML =
+      `<button class="chip ${filters.college === "all" ? "active" : ""}" type="button" data-val="all">全部學院</button>` +
+      cols
+        .map(
+          (c) =>
+            `<button class="chip ${filters.college === c.id ? "active" : ""}" type="button" data-val="${esc(c.id)}">${esc(c.name.replace("（含創經）", "").replace("（學士班）", ""))}</button>`
+        )
+        .join("");
+    grp.querySelectorAll(".chip").forEach((chip) => {
+      chip.onclick = () => {
+        filters.college = chip.dataset.val;
+        filters.dept = "all";
+        visibleLimit = PAGE_SIZE;
+        grp.querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
+        chip.classList.add("active");
+        renderDeptSelect();
+        renderBrowseTab(getSelectedCourses());
+      };
+    });
+  }
+
+  function renderDeptSelect() {
+    const sel = document.getElementById("filterDeptSelect");
+    if (!sel || !periodsMeta) return;
+    const allDepts = [
+      ...(periodsMeta.depts?.nchu || []).map((d) => ({ ...d, school: "nchu" })),
+      ...(periodsMeta.depts?.ntcu || []).map((d) => ({ ...d, school: "ntcu" })),
+    ].filter((d) => {
+      if (filters.school !== "all" && d.school !== filters.school) return false;
+      if (filters.college !== "all" && d.college !== filters.college) return false;
+      return true;
+    });
+    sel.innerHTML =
+      `<option value="all">全部系所（${allDepts.length}）</option>` +
+      allDepts
+        .map(
+          (d) =>
+            `<option value="${esc(d.code)}" ${filters.dept === d.code ? "selected" : ""}>${esc(d.name)}</option>`
+        )
+        .join("");
+  }
+
   function bindChipGroup(containerId, filterKey) {
     const group = document.getElementById(containerId);
+    if (!group) return;
     group.querySelectorAll(".chip").forEach((chip) => {
       chip.onclick = () => {
         filters[filterKey] = chip.dataset.val;
+        visibleLimit = PAGE_SIZE;
         group.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
         chip.classList.add("active");
+        if (filterKey === "school") {
+          filters.college = "all";
+          filters.dept = "all";
+          renderCollegeChips();
+          renderDeptSelect();
+        }
         renderBrowseTab(getSelectedCourses());
       };
     });
@@ -756,48 +854,62 @@
     const clearBtn = document.getElementById("clearSearchBtn");
     searchInput.oninput = () => {
       filters.query = searchInput.value.trim();
+      visibleLimit = PAGE_SIZE;
       clearBtn.classList.toggle("hidden", !filters.query);
       renderBrowseTab(getSelectedCourses());
     };
     clearBtn.onclick = () => {
       searchInput.value = "";
       filters.query = "";
+      visibleLimit = PAGE_SIZE;
       clearBtn.classList.add("hidden");
       renderBrowseTab(getSelectedCourses());
     };
     bindChipGroup("filterSchool", "school");
-    bindChipGroup("filterDept", "dept");
-    bindChipGroup("filterLevel", "level");
-    bindChipGroup("filterGrade", "grade");
     bindChipGroup("filterDay", "day");
     bindChipGroup("filterType", "type");
+    document.getElementById("filterDeptSelect").onchange = (e) => {
+      filters.dept = e.target.value;
+      visibleLimit = PAGE_SIZE;
+      renderBrowseTab(getSelectedCourses());
+    };
+    document.getElementById("filterGradeSelect").onchange = (e) => {
+      filters.grade = e.target.value;
+      visibleLimit = PAGE_SIZE;
+      renderBrowseTab(getSelectedCourses());
+    };
+    document.getElementById("loadMoreBtn").onclick = () => {
+      visibleLimit += PAGE_SIZE;
+      renderBrowseTab(getSelectedCourses());
+    };
     document.getElementById("hideCompletedToggle").onchange = (e) => {
       filters.hideCompleted = e.target.checked;
+      visibleLimit = PAGE_SIZE;
       renderBrowseTab(getSelectedCourses());
     };
     document.getElementById("hideConflictToggle").onchange = (e) => {
       filters.hideConflicts = e.target.checked;
+      visibleLimit = PAGE_SIZE;
       renderBrowseTab(getSelectedCourses());
     };
     document.getElementById("resetFiltersBtn").onclick = () => {
       filters.query = "";
       filters.school = "all";
+      filters.college = "all";
       filters.dept = "all";
-      filters.level = "undergrad";
       filters.grade = "all";
       filters.day = "all";
       filters.type = "all";
       filters.hideConflicts = false;
       filters.hideCompleted = false;
+      visibleLimit = PAGE_SIZE;
       searchInput.value = "";
       clearBtn.classList.add("hidden");
       document.getElementById("hideConflictToggle").checked = false;
       document.getElementById("hideCompletedToggle").checked = false;
+      document.getElementById("filterGradeSelect").value = "all";
       for (const [id, def] of [
         ["filterSchool", "all"],
-        ["filterDept", "all"],
-        ["filterLevel", "undergrad"],
-        ["filterGrade", "all"],
         ["filterDay", "all"],
         ["filterType", "all"],
       ]) {
@@ -805,6 +917,8 @@
           c.classList.toggle("active", c.dataset.val === def);
         });
       }
+      renderCollegeChips();
+      renderDeptSelect();
       renderBrowseTab(getSelectedCourses());
     };
 
@@ -891,6 +1005,8 @@
   function runAutoSchedule() {
     const Scheduler = window.TimetableScheduler;
     if (!Scheduler || !periodsMeta) return;
+    const majorDept = document.getElementById("autoMajorDept").value;
+    const majorGrade = Number(document.getElementById("autoMajorGrade").value || 0);
     const targetCredits = Number(getActiveVals("autoCredits")[0] || 18);
     const schoolPref = getActiveVals("autoSchool")[0] || "balanced";
     const timeBands = getActiveVals("autoBands");
@@ -907,9 +1023,10 @@
     const enforceCrossRules = document.getElementById("autoEnforceCross").checked;
     const excludeCompleted = document.getElementById("autoExcludeDone").checked;
     const keepCurrent = document.getElementById("autoKeepCurrent").checked;
-    const excludeGrad = document.getElementById("autoExcludeGrad").checked;
 
     const res = Scheduler.generateSchedules(allCourses, periodsMeta, {
+      majorDept,
+      majorGrade,
       targetCredits,
       schoolPref,
       timeBands,
@@ -917,7 +1034,6 @@
       avoidEarly8,
       enforceCrossRules,
       excludeCompleted,
-      excludeGrad,
       keepSelectedIds: keepCurrent ? state.selectedIds : [],
       priorityKeywords,
       completedMatcher: isCompletedCourse,
@@ -935,9 +1051,13 @@
     out.innerHTML = res.plans
       .map((plan, idx) => {
         const dayStr = plan.days.map((d) => `週${MathUtil.DAY_SHORT[d]}`).join("・") || "—";
+        const reqNote =
+          majorDept && plan.majorReqCount > 0
+            ? `｜含本系必修 ${plan.majorReqCount} 門`
+            : "";
         const kwNote =
           priorityKeywords.length > 0
-            ? `｜命中優先科目 ${plan.matchedKeywords.length}/${priorityKeywords.length}`
+            ? `｜命中關鍵字 ${plan.matchedKeywords.length}/${priorityKeywords.length}`
             : "";
         const ratioNote = plan.crossOk ? "" : " · 超出跨校原則";
         const chips = plan.courses
@@ -954,7 +1074,7 @@
               <div class="auto-plan-title">方案 ${idx + 1} · ${plan.totalCredits} 學分</div>
               <span class="tag tag-neutral">中興 ${plan.nchuCredits} ＋ 中教大 ${plan.ntcuCredits}</span>
             </div>
-            <div class="auto-plan-meta">上課 ${plan.dayCount} 天（${dayStr}）${kwNote}${ratioNote}</div>
+            <div class="auto-plan-meta">上課 ${plan.dayCount} 天（${dayStr}）${reqNote}${kwNote}${ratioNote}</div>
             <div class="auto-plan-courses">${chips}</div>
             <button class="btn btn-primary btn-block" type="button" data-apply-plan="${idx}">套用此課表</button>
           </div>`;
@@ -1018,7 +1138,7 @@
     applyTheme();
     wireEvents();
     try {
-      const ver = "20261228-v7";
+      const ver = "20261228-v8";
       const [periodsRes, nchuRes, ntcuRes, compRes] = await Promise.all([
         fetch(`./data/periods.json?v=${ver}`, { cache: "no-store" }),
         fetch(`./data/nchu-1152-courses.json?v=${ver}`, { cache: "no-store" }),
@@ -1035,6 +1155,7 @@
       }
       allCourses = [...ntcuData.courses, ...nchuData.courses];
       courseMap = new Map(allCourses.map((c) => [c.id, c]));
+      populateCatalogSelectors();
       renderAll();
     } catch (err) {
       document.getElementById("daySwipeArea").innerHTML = `
