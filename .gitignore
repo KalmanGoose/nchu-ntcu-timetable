@@ -1,0 +1,10 @@
+.DS_Store
+*.png
+*.jpg
+*.jpeg
+*.pdf
+backup*.json
+timetable-*.json
+.env
+.env.*
+node_modules/

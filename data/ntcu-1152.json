@@ -1,0 +1,2076 @@
+{
+  "semester": "115-2",
+  "school": "ntcu",
+  "source": "國立臺中教育大學開課資訊查詢系統（公開資料）",
+  "fetchedDate": "2026-12-27",
+  "count": 61,
+  "courses": [
+    {
+      "id": "ntcu:AIB10060:1",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 1,
+      "className": "國企一甲",
+      "code": "AIB10060",
+      "serial": "1",
+      "name": "經濟學（二）",
+      "nameEn": "Economics II",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "406 407 408",
+      "room": "R313",
+      "campus": "英才校區（英才樓）",
+      "instructor": "許可達",
+      "category": "專門課程",
+      "capacity": "77/51",
+      "lang": "中文",
+      "note": "77人大班授課"
+    },
+    {
+      "id": "ntcu:AIB10210:3",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 1,
+      "className": "國企一甲",
+      "code": "AIB10210",
+      "serial": "3",
+      "name": "企業概論",
+      "nameEn": "Introduction to Enterprise",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "306 307 308",
+      "room": "R412",
+      "campus": "英才校區（英才樓）",
+      "instructor": "謝銘元",
+      "category": "專門課程",
+      "capacity": "52/51",
+      "lang": "英文/EMI",
+      "note": "全英語授課"
+    },
+    {
+      "id": "ntcu:AIB20020:4",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 1,
+      "className": "國企一甲",
+      "code": "AIB20020",
+      "serial": "4",
+      "name": "會計學（二）",
+      "nameEn": "Accounting II",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "102 103 104",
+      "room": "R512",
+      "campus": "英才校區（英才樓）",
+      "instructor": "王脩斐",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AIB10080:1",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 2,
+      "className": "國企二甲",
+      "code": "AIB10080",
+      "serial": "1",
+      "name": "國際企業管理",
+      "nameEn": "International Business Management",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "7",
+            "8",
+            "9"
+          ]
+        }
+      ],
+      "timeRaw": "307 308 309",
+      "room": "R313",
+      "campus": "英才校區（英才樓）",
+      "instructor": "陳以諾 羅鈞懷",
+      "category": "專門課程",
+      "capacity": "77/53",
+      "lang": "中文",
+      "note": "77人大班授課"
+    },
+    {
+      "id": "ntcu:AIB10120:2",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 2,
+      "className": "國企二甲",
+      "code": "AIB10120",
+      "serial": "2",
+      "name": "財務管理",
+      "nameEn": "Financial Management",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "302 303 304",
+      "room": "R313",
+      "campus": "英才校區（英才樓）",
+      "instructor": "許可達",
+      "category": "專門課程",
+      "capacity": "77/53",
+      "lang": "中文",
+      "note": "77人大班授課"
+    },
+    {
+      "id": "ntcu:AIB20080:3",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 2,
+      "className": "國企二甲",
+      "code": "AIB20080",
+      "serial": "3",
+      "name": "生產與作業管理",
+      "nameEn": "Production and Operations Management",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 5,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "506 507 508",
+      "room": "R510",
+      "campus": "英才校區（英才樓）",
+      "instructor": "張弘昇 賴志松",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AIB20170:4",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 2,
+      "className": "國企二甲",
+      "code": "AIB20170",
+      "serial": "4",
+      "name": "行銷研究",
+      "nameEn": "Marketing Research",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "402 403 404",
+      "room": "R511",
+      "campus": "英才校區（英才樓）",
+      "instructor": "陳以諾 曾建智",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AIB20180:5",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 2,
+      "className": "國企二甲",
+      "code": "AIB20180",
+      "serial": "5",
+      "name": "國際人力資源管理",
+      "nameEn": "International Human Resource Management",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "406 407 408",
+      "room": "R510",
+      "campus": "英才校區（英才樓）",
+      "instructor": "李俊昇",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AIB20560:7",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 2,
+      "className": "國企二甲",
+      "code": "AIB20560",
+      "serial": "7",
+      "name": "成本會計學",
+      "nameEn": "Cost Accounting",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "102 103 104",
+      "room": "R510",
+      "campus": "英才校區（英才樓）",
+      "instructor": "謝銘元",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "英文/EMI",
+      "note": "全英語授課"
+    },
+    {
+      "id": "ntcu:AIB20700:9",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 2,
+      "className": "國企二甲",
+      "code": "AIB20700",
+      "serial": "9",
+      "name": "大數據商業分析與應用",
+      "nameEn": "Business Analytics and Applications of Big Data",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "202 203 204",
+      "room": "R510",
+      "campus": "英才校區（英才樓）",
+      "instructor": "吳文貴",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AIB20350:10",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 2,
+      "className": "國企二甲",
+      "code": "AIB20350",
+      "serial": "10",
+      "name": "電子商務與網路行銷",
+      "nameEn": "Electronic Commerce and Internet Marketing",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 5,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "502 503 504",
+      "room": "M105",
+      "campus": "民生校區（忠毅樓）",
+      "instructor": "國企待聘A",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ZCM10060:11",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 2,
+      "className": "國企二甲",
+      "code": "ZCM10060",
+      "serial": "11",
+      "name": "永續發展與社會創新",
+      "nameEn": "Sustainable Development and Social Innovation",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "5",
+            "6",
+            "7"
+          ]
+        }
+      ],
+      "timeRaw": "205 206 207",
+      "room": "R313",
+      "campus": "英才校區（英才樓）",
+      "instructor": "李家宗 張敦程 楊明諭",
+      "category": "院選修課程",
+      "capacity": "77/53",
+      "lang": "中文",
+      "note": "77人大班授課"
+    },
+    {
+      "id": "ntcu:AIB10150:1",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 3,
+      "className": "國企三甲",
+      "code": "AIB10150",
+      "serial": "1",
+      "name": "國際行銷管理",
+      "nameEn": "International Marketing Management",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "402 403 404",
+      "room": "R313",
+      "campus": "英才校區（英才樓）",
+      "instructor": "吳文貴",
+      "category": "專門課程",
+      "capacity": "52/54",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AIB20140:2",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 3,
+      "className": "國企三甲",
+      "code": "AIB20140",
+      "serial": "2",
+      "name": "國際金融市場",
+      "nameEn": "International Financial Market",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 5,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "502 503 504",
+      "room": "R510",
+      "campus": "英才校區（英才樓）",
+      "instructor": "許可達",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AIB20230:3",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 3,
+      "className": "國企三甲",
+      "code": "AIB20230",
+      "serial": "3",
+      "name": "創新與創業管理",
+      "nameEn": "Innovation and Entrepreneurship Management",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "306 307 308",
+      "room": "R510",
+      "campus": "英才校區（英才樓）",
+      "instructor": "郭致遠 賴志松",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AIB20250:4",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 3,
+      "className": "國企三甲",
+      "code": "AIB20250",
+      "serial": "4",
+      "name": "廣告管理",
+      "nameEn": "Advertisement Management",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "406 407 408",
+      "room": "R511",
+      "campus": "英才校區（英才樓）",
+      "instructor": "陳春安 羅鈞懷",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AIB20610:7",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 3,
+      "className": "國企三甲",
+      "code": "AIB20610",
+      "serial": "7",
+      "name": "國際企業併購策略",
+      "nameEn": "The International Corporate Mergers and",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "106 107 108",
+      "room": "R510",
+      "campus": "英才校區（英才樓）",
+      "instructor": "謝銘元",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AIB20540:8",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 3,
+      "className": "國企三甲",
+      "code": "AIB20540",
+      "serial": "8",
+      "name": "企業公關與危機管理",
+      "nameEn": "Enterprise Public Relationship and Crisis Management",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "302 303 304",
+      "room": "R510",
+      "campus": "英才校區（英才樓）",
+      "instructor": "國企待聘A",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AIB20420:9",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 3,
+      "className": "國企三甲",
+      "code": "AIB20420",
+      "serial": "9",
+      "name": "國際商務英文寫作",
+      "nameEn": "English Writing for International Commerce",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "202 203 204",
+      "room": "R511",
+      "campus": "英才校區（英才樓）",
+      "instructor": "國企待聘A",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AIB20270:1",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 4,
+      "className": "國企四甲",
+      "code": "AIB20270",
+      "serial": "1",
+      "name": "國際企業經營策略",
+      "nameEn": "International Business Strategy",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "406 407 408",
+      "room": "R509",
+      "campus": "英才校區（英才樓）",
+      "instructor": "楊宏昌 賴志松 龔昶元",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AIB20280:2",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 4,
+      "className": "國企四甲",
+      "code": "AIB20280",
+      "serial": "2",
+      "name": "國際技術移轉與知識管理",
+      "nameEn": "Transfer of International Technology and Knowledge Management",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "306 307 308",
+      "room": "R511",
+      "campus": "英才校區（英才樓）",
+      "instructor": "李俊昇",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AIB20210:3",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 4,
+      "className": "國企四甲",
+      "code": "AIB20210",
+      "serial": "3",
+      "name": "區域經濟與投資分析",
+      "nameEn": "Regional Economics and Investment Analysis",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "102 103 104",
+      "room": "R511",
+      "campus": "英才校區（英才樓）",
+      "instructor": "楊宏昌",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:AIB20580:4",
+      "school": "ntcu",
+      "dept": "國際企業學系",
+      "deptCode": "AIB",
+      "level": "學士班",
+      "grade": 4,
+      "className": "國企四甲",
+      "code": "AIB20580",
+      "serial": "4",
+      "name": "行銷個案與策略分析",
+      "nameEn": "Marketing Strategy and Case Study",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "302 303 304",
+      "room": "R511",
+      "campus": "英才校區（英才樓）",
+      "instructor": "陳以諾 蘇振昌",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACC10340:1",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 1,
+      "className": "文創一甲",
+      "code": "ACC10340",
+      "serial": "1",
+      "name": "設計史",
+      "nameEn": "History of Design",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "402 403 404",
+      "room": "R413",
+      "campus": "英才校區（英才樓）",
+      "instructor": "文待聘A",
+      "category": "專門課程",
+      "capacity": "52/52",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACC10460:2",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 1,
+      "className": "文創一甲",
+      "code": "ACC10460",
+      "serial": "2",
+      "name": "基礎專題(二)",
+      "nameEn": "Basic Project（Ⅱ）",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "406 407 408",
+      "room": "R512",
+      "campus": "英才校區（英才樓）",
+      "instructor": "莊育振",
+      "category": "專門課程",
+      "capacity": "52/52",
+      "lang": "中文",
+      "note": "未修畢基礎專題(一)者，不得修習本課程；限文創系學生修課。"
+    },
+    {
+      "id": "ntcu:ACC20790:3",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 1,
+      "className": "文創一甲",
+      "code": "ACC20790",
+      "serial": "3",
+      "name": "產品設計",
+      "nameEn": "Production Design",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 5,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "502 503 504",
+      "room": "R413",
+      "campus": "英才校區（英才樓）",
+      "instructor": "文待聘B 郭政忠",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "限文創系學生修課"
+    },
+    {
+      "id": "ntcu:ACC20760:4",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 1,
+      "className": "文創一甲",
+      "code": "ACC20760",
+      "serial": "4",
+      "name": "圖學",
+      "nameEn": "Graphics Drawing",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "302 303 304",
+      "room": "R609",
+      "campus": "英才校區（英才樓）",
+      "instructor": "張英裕",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "限文創系學生修課"
+    },
+    {
+      "id": "ntcu:ACC40110:5",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 1,
+      "className": "文創一甲",
+      "code": "ACC40110",
+      "serial": "5",
+      "name": "設計素描",
+      "nameEn": "Design Sketch",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "106 107 108",
+      "room": "R412",
+      "campus": "英才校區（英才樓）",
+      "instructor": "顏名宏",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACC20550:6",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 1,
+      "className": "文創一甲",
+      "code": "ACC20550",
+      "serial": "6",
+      "name": "消費者行為",
+      "nameEn": "Consumer Behavior",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "102 103 104",
+      "room": "R313",
+      "campus": "英才校區（英才樓）",
+      "instructor": "李泊諺",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "限文創系學生修課"
+    },
+    {
+      "id": "ntcu:ACC10500:1",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 2,
+      "className": "文創二甲",
+      "code": "ACC10500",
+      "serial": "1",
+      "name": "進階專題(二)",
+      "nameEn": "Advance Project（Ⅱ）",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "302 303 304",
+      "room": "R512",
+      "campus": "英才校區（英才樓）",
+      "instructor": "拾已寰 許嘉倫",
+      "category": "專門課程",
+      "capacity": "52/48",
+      "lang": "中文",
+      "note": "未修畢進階專題(一)者，不得修習本課程；限文創系學生修課。"
+    },
+    {
+      "id": "ntcu:ACC21060:2",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 2,
+      "className": "文創二甲",
+      "code": "ACC21060",
+      "serial": "2",
+      "name": "設計語意",
+      "nameEn": "Design Semantics",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "102 103 104",
+      "room": "R513",
+      "campus": "英才校區（英才樓）",
+      "instructor": "郭政忠",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "限文創系學生修課"
+    },
+    {
+      "id": "ntcu:ACC21070:3",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 2,
+      "className": "文創二甲",
+      "code": "ACC21070",
+      "serial": "3",
+      "name": "文化色彩學 Culture ＆",
+      "nameEn": "Color",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 5,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "506 507 508",
+      "room": "R512",
+      "campus": "英才校區（英才樓）",
+      "instructor": "文待聘A",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "限文創系學生修課"
+    },
+    {
+      "id": "ntcu:ACC20690:4",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 2,
+      "className": "文創二甲",
+      "code": "ACC20690",
+      "serial": "4",
+      "name": "文化產業行銷與企劃",
+      "nameEn": "Cultural Industrial Planning & Marketing",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "5",
+            "6",
+            "7"
+          ]
+        }
+      ],
+      "timeRaw": "205 206 207",
+      "room": "R513",
+      "campus": "英才校區（英才樓）",
+      "instructor": "李泊諺",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "限文創系學生修課"
+    },
+    {
+      "id": "ntcu:ACC20440:5",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 2,
+      "className": "文創二甲",
+      "code": "ACC20440",
+      "serial": "5",
+      "name": "基礎攝影",
+      "nameEn": "Basic Photography",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "306 307 308",
+      "room": "R113",
+      "campus": "英才校區（英才樓）",
+      "instructor": "莊育振",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "限文創系學生修課"
+    },
+    {
+      "id": "ntcu:ACC21020:6",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 2,
+      "className": "文創二甲",
+      "code": "ACC21020",
+      "serial": "6",
+      "name": "體驗經濟與管理",
+      "nameEn": "Experiential Economy and Management",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "timeRaw": "201 202 203",
+      "room": "R412",
+      "campus": "英才校區（英才樓）",
+      "instructor": "李泊諺",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "限文創系學生修課"
+    },
+    {
+      "id": "ntcu:ACC20570:7",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 2,
+      "className": "文創二甲",
+      "code": "ACC20570",
+      "serial": "7",
+      "name": "設計方法",
+      "nameEn": "Design Method",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "402 403 404",
+      "room": "R510",
+      "campus": "英才校區（英才樓）",
+      "instructor": "張英裕",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "限文創系學生修課"
+    },
+    {
+      "id": "ntcu:ACC10540:1",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 3,
+      "className": "文創三甲",
+      "code": "ACC10540",
+      "serial": "1",
+      "name": "專題展演(二)",
+      "nameEn": "Comprehensive Project（Ⅱ）",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "202 203 204",
+      "room": "R410",
+      "campus": "英才校區（英才樓）",
+      "instructor": "文待聘C 李國川 郭政忠",
+      "category": "專門課程",
+      "capacity": "52/47",
+      "lang": "中文",
+      "note": "未修畢專題展演(一)者，不得修習本課程；限文創系學生修課。"
+    },
+    {
+      "id": "ntcu:ACC20890:2",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 3,
+      "className": "文創三甲",
+      "code": "ACC20890",
+      "serial": "2",
+      "name": "設計管理",
+      "nameEn": "Design Management",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "306 307 308",
+      "room": "R512",
+      "campus": "英才校區（英才樓）",
+      "instructor": "拾已寰 許嘉倫",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "限文創系學生修課"
+    },
+    {
+      "id": "ntcu:ACC20340:3",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 3,
+      "className": "文創三甲",
+      "code": "ACC20340",
+      "serial": "3",
+      "name": "編排設計",
+      "nameEn": "Typography Design",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "302 303 304",
+      "room": "R413",
+      "campus": "英才校區（英才樓）",
+      "instructor": "文待聘A",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "限文創系學生修課"
+    },
+    {
+      "id": "ntcu:ACC20540:4",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 3,
+      "className": "文創三甲",
+      "code": "ACC20540",
+      "serial": "4",
+      "name": "商品攝影",
+      "nameEn": "Commodity Photography",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "106 107 108",
+      "room": "R512",
+      "campus": "英才校區（英才樓）",
+      "instructor": "袁榮烽",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "限文創系學生修課"
+    },
+    {
+      "id": "ntcu:ACC20490:5",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 3,
+      "className": "文創三甲",
+      "code": "ACC20490",
+      "serial": "5",
+      "name": "影音媒體製作",
+      "nameEn": "Video & Audio Production",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "406 407 408",
+      "room": "R609",
+      "campus": "英才校區（英才樓）",
+      "instructor": "謝季桓",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACC20640:6",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 3,
+      "className": "文創三甲",
+      "code": "ACC20640",
+      "serial": "6",
+      "name": "文創智慧財產權概論",
+      "nameEn": "Introduction to Intellectual Property",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "402 403 404",
+      "room": "R512",
+      "campus": "英才校區（英才樓）",
+      "instructor": "拾已寰 許嘉倫",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:ACC10440:1",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 4,
+      "className": "文創四甲",
+      "code": "ACC10440",
+      "serial": "1",
+      "name": "文創專業實習",
+      "nameEn": "Design & Management Practical Training",
+      "required": "必修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "5"
+          ]
+        }
+      ],
+      "timeRaw": "105",
+      "room": "R408a",
+      "campus": "英才校區（英才樓）",
+      "instructor": "拾已寰",
+      "category": "專門課程",
+      "capacity": "52/49",
+      "lang": "中文",
+      "note": "限文創系學生修課"
+    },
+    {
+      "id": "ntcu:ACC10580:2",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 4,
+      "className": "文創四甲",
+      "code": "ACC10580",
+      "serial": "2",
+      "name": "畢製專題(二)",
+      "nameEn": "Graduation Project（Ⅱ）",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "102 103 104",
+      "room": "R408a",
+      "campus": "英才校區（英才樓）",
+      "instructor": "拾已寰 張英裕 莊育振 顏名宏",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "未修畢畢製專題(一)者，不得修習本課程；限文創系學生修課。"
+    },
+    {
+      "id": "ntcu:ACC10580:3",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 4,
+      "className": "文創四甲",
+      "code": "ACC10580",
+      "serial": "3",
+      "name": "畢製專題(二)",
+      "nameEn": "Graduation Project（Ⅱ）",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "406 407 408",
+      "room": "R407b",
+      "campus": "英才校區（英才樓）",
+      "instructor": "李泊諺 拾已寰 郭政忠",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "未修畢畢製專題(一)者，不得修習本課程；限文創系學生修課。"
+    },
+    {
+      "id": "ntcu:ACC20950:4",
+      "school": "ntcu",
+      "dept": "文創設計與營運學系",
+      "deptCode": "ACC",
+      "level": "學士班",
+      "grade": 4,
+      "className": "文創四甲",
+      "code": "ACC20950",
+      "serial": "4",
+      "name": "場域研究與策展",
+      "nameEn": "Field study and curation",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "306 307 308",
+      "room": "R413",
+      "campus": "英才校區（英才樓）",
+      "instructor": "許瀞分",
+      "category": "專門課程",
+      "capacity": "52/0",
+      "lang": "中文",
+      "note": "限文創系學生修課"
+    },
+    {
+      "id": "ntcu:BBA00020:1",
+      "school": "ntcu",
+      "dept": "事業經營管理研究所",
+      "deptCode": "BBA",
+      "level": "碩士班",
+      "grade": 1,
+      "className": "事經所一甲",
+      "code": "BBA00020",
+      "serial": "1",
+      "name": "創新與創業管理",
+      "nameEn": "Innovation and Entrepreneurship Management",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "302 303 304",
+      "room": "R501",
+      "campus": "英才校區（英才樓）",
+      "instructor": "林欣怡 楊宜興",
+      "category": "專門課程",
+      "capacity": "30/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:BBA00060:2",
+      "school": "ntcu",
+      "dept": "事業經營管理研究所",
+      "deptCode": "BBA",
+      "level": "碩士班",
+      "grade": 1,
+      "className": "事經所一甲",
+      "code": "BBA00060",
+      "serial": "2",
+      "name": "企業社會責任",
+      "nameEn": "Corporate Social Responsibility",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "106 107 108",
+      "room": "R501",
+      "campus": "英才校區（英才樓）",
+      "instructor": "王健航 譚君怡",
+      "category": "專門課程",
+      "capacity": "30/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:BBA00110:3",
+      "school": "ntcu",
+      "dept": "事業經營管理研究所",
+      "deptCode": "BBA",
+      "level": "碩士班",
+      "grade": 1,
+      "className": "事經所一甲",
+      "code": "BBA00110",
+      "serial": "3",
+      "name": "科技管理",
+      "nameEn": "Technology Management",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "306 307 308",
+      "room": "R501",
+      "campus": "英才校區（英才樓）",
+      "instructor": "羅顯辰",
+      "category": "專門課程",
+      "capacity": "30/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:BBA00350:4",
+      "school": "ntcu",
+      "dept": "事業經營管理研究所",
+      "deptCode": "BBA",
+      "level": "碩士班",
+      "grade": 1,
+      "className": "事經所一甲",
+      "code": "BBA00350",
+      "serial": "4",
+      "name": "策略性品牌管理",
+      "nameEn": "Strategic Brand Management",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "406 407 408",
+      "room": "R501",
+      "campus": "英才校區（英才樓）",
+      "instructor": "張馨化",
+      "category": "專門課程",
+      "capacity": "30/0",
+      "lang": "英文/EMI",
+      "note": "全英語授課"
+    },
+    {
+      "id": "ntcu:BBA00160:5",
+      "school": "ntcu",
+      "dept": "事業經營管理研究所",
+      "deptCode": "BBA",
+      "level": "碩士班",
+      "grade": 1,
+      "className": "事經所一甲",
+      "code": "BBA00160",
+      "serial": "5",
+      "name": "生成式AI應用與管理專題",
+      "nameEn": "Special Topic on Generative AI Application and Management",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 5,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "502 503 504",
+      "room": "R501",
+      "campus": "英才校區（英才樓）",
+      "instructor": "張敦程",
+      "category": "專門課程",
+      "capacity": "30/0",
+      "lang": "英文/EMI",
+      "note": "全英語授課"
+    },
+    {
+      "id": "ntcu:BBM00040:1",
+      "school": "ntcu",
+      "dept": "事經管碩士班",
+      "deptCode": "BBM",
+      "level": "碩士班",
+      "grade": 2,
+      "className": "事經二甲",
+      "code": "BBM00040",
+      "serial": "1",
+      "name": "論文專題研討",
+      "nameEn": "Thesis Seminar",
+      "required": "必修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "1"
+          ]
+        }
+      ],
+      "timeRaw": "401",
+      "room": "R501",
+      "campus": "英才校區（英才樓）",
+      "instructor": "王健航 林欣怡 楊宜興",
+      "category": "專門課程",
+      "capacity": "30/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:BBM20500:2",
+      "school": "ntcu",
+      "dept": "事經管碩士班",
+      "deptCode": "BBM",
+      "level": "碩士班",
+      "grade": 2,
+      "className": "事經二甲",
+      "code": "BBM20500",
+      "serial": "2",
+      "name": "計量資料分析",
+      "nameEn": "Quantitative Data Analysis",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "402 403 404",
+      "room": "R501",
+      "campus": "英才校區（英才樓）",
+      "instructor": "林欣怡",
+      "category": "專門課程",
+      "capacity": "30/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:BBM20160:3",
+      "school": "ntcu",
+      "dept": "事經管碩士班",
+      "deptCode": "BBM",
+      "level": "碩士班",
+      "grade": 2,
+      "className": "事經二甲",
+      "code": "BBM20160",
+      "serial": "3",
+      "name": "策略管理",
+      "nameEn": "Strategic Management",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 5,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "502 503 504",
+      "room": "R503a",
+      "campus": "英才校區（英才樓）",
+      "instructor": "楊宜興",
+      "category": "專門課程",
+      "capacity": "30/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:BBM20250:4",
+      "school": "ntcu",
+      "dept": "事經管碩士班",
+      "deptCode": "BBM",
+      "level": "碩士班",
+      "grade": 2,
+      "className": "事經二甲",
+      "code": "BBM20250",
+      "serial": "4",
+      "name": "管理個案研討",
+      "nameEn": "Case Studies in Business Administration",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "102 103 104",
+      "room": "R501",
+      "campus": "英才校區（英才樓）",
+      "instructor": "王健航",
+      "category": "專門課程",
+      "capacity": "30/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:BBM20480:5",
+      "school": "ntcu",
+      "dept": "事經管碩士班",
+      "deptCode": "BBM",
+      "level": "碩士班",
+      "grade": 2,
+      "className": "事經二甲",
+      "code": "BBM20480",
+      "serial": "5",
+      "name": "中小企業管理",
+      "nameEn": "Small and Medium Enterprise Management",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "306 307 308",
+      "room": "R503a",
+      "campus": "英才校區（英才樓）",
+      "instructor": "張馨化",
+      "category": "專門課程",
+      "capacity": "30/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:BBM20080:6",
+      "school": "ntcu",
+      "dept": "事經管碩士班",
+      "deptCode": "BBM",
+      "level": "碩士班",
+      "grade": 2,
+      "className": "事經二甲",
+      "code": "BBM20080",
+      "serial": "6",
+      "name": "質性研究法",
+      "nameEn": "Qualitative Research",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "8",
+            "9",
+            "10"
+          ]
+        }
+      ],
+      "timeRaw": "208 209 210",
+      "room": "R503a",
+      "campus": "英才校區（英才樓）",
+      "instructor": "李家宗",
+      "category": "專門課程",
+      "capacity": "30/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:BBM00030:7",
+      "school": "ntcu",
+      "dept": "事經管碩士班",
+      "deptCode": "BBM",
+      "level": "碩士班",
+      "grade": 2,
+      "className": "事經二甲",
+      "code": "BBM00030",
+      "serial": "7",
+      "name": "獨立研究",
+      "nameEn": "Independent Study",
+      "required": "必修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "303 304",
+      "room": "R406a",
+      "campus": "英才校區（英才樓）",
+      "instructor": "王健航",
+      "category": "專門課程",
+      "capacity": "30/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:BIM10500:1",
+      "school": "ntcu",
+      "dept": "國際經營管理碩士學程",
+      "deptCode": "BIM",
+      "level": "碩士班",
+      "grade": 2,
+      "className": "IMBA二Ａ",
+      "code": "BIM10500",
+      "serial": "1",
+      "name": "企業經營專題講座",
+      "nameEn": "Special Topics on Business Practices",
+      "required": "選修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ],
+      "timeRaw": "406 407 408",
+      "room": "R503a",
+      "campus": "英才校區（英才樓）",
+      "instructor": "王健航 郭致遠 楊宜興 羅顯辰 譚君怡",
+      "category": "專門課程",
+      "capacity": "30/0",
+      "lang": "英文/EMI",
+      "note": "全英語授課"
+    },
+    {
+      "id": "ntcu:BIM00050:2",
+      "school": "ntcu",
+      "dept": "國際經營管理碩士學程",
+      "deptCode": "BIM",
+      "level": "碩士班",
+      "grade": 2,
+      "className": "IMBA二Ａ",
+      "code": "BIM00050",
+      "serial": "2",
+      "name": "獨立研究",
+      "nameEn": "Independent Study",
+      "required": "必修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "timeRaw": "303 304",
+      "room": "R503a",
+      "campus": "英才校區（英才樓）",
+      "instructor": "陳睿昱",
+      "category": "專門課程",
+      "capacity": "30/0",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "ntcu:BIM00050:3",
+      "school": "ntcu",
+      "dept": "國際經營管理碩士學程",
+      "deptCode": "BIM",
+      "level": "碩士班",
+      "grade": 2,
+      "className": "IMBA二Ａ",
+      "code": "BIM00050",
+      "serial": "3",
+      "name": "獨立研究",
+      "nameEn": "Independent Study",
+      "required": "必修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "1",
+            "2"
+          ]
+        }
+      ],
+      "timeRaw": "301 302",
+      "room": "R503a",
+      "campus": "英才校區（英才樓）",
+      "instructor": "王健航",
+      "category": "專門課程",
+      "capacity": "30/0",
+      "lang": "中文",
+      "note": ""
+    }
+  ]
+}

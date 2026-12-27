@@ -1,0 +1,942 @@
+{
+  "semester": "1152",
+  "school": "nchu",
+  "source": "國立中興大學課程查詢系統（公開資料）",
+  "fetchedDate": "2026-12-27",
+  "count": 29,
+  "courses": [
+    {
+      "id": "nchu:1534",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 1,
+      "className": "創經1",
+      "code": "1534",
+      "name": "學術英文聽讀",
+      "nameEn": "Academic English：Listening and Reading",
+      "required": "必修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "timeRaw": "3AB",
+      "room": "AA202",
+      "campus": "中興校本部",
+      "instructor": "陳國豪",
+      "unit": "夜不限系別",
+      "capacity": "50",
+      "lang": "中/英文",
+      "note": "限創經學程進修學士班選修"
+    },
+    {
+      "id": "nchu:1540",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 1,
+      "className": "創經1",
+      "code": "1540",
+      "name": "敘事表達：語文應用 E",
+      "nameEn": "Narrative Expression: Language Application",
+      "required": "必修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "timeRaw": "4AB",
+      "room": "Y308",
+      "campus": "中興校本部",
+      "instructor": "陳一峰",
+      "unit": "夜中文",
+      "capacity": "50",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:1551",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 1,
+      "className": "創經1",
+      "code": "1551",
+      "name": "企業概論",
+      "nameEn": "Introduction To Business",
+      "required": "必修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "timeRaw": "2BC",
+      "room": "Y303",
+      "campus": "中興校本部",
+      "instructor": "曾睦勛",
+      "unit": "創經學程",
+      "capacity": "50",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:1552",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 1,
+      "className": "創經1",
+      "code": "1552",
+      "name": "經濟學(二)",
+      "nameEn": "Economics (II)",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 5,
+          "periods": [
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "timeRaw": "5BCD",
+      "room": "Y403",
+      "campus": "中興校本部",
+      "instructor": "許義忠",
+      "unit": "創經學程",
+      "capacity": "50",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:1553",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 1,
+      "className": "創經1",
+      "code": "1553",
+      "name": "球類運動理論與實務",
+      "nameEn": "Theory and Practic of Ball Game",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "timeRaw": "1CD",
+      "room": "Y409",
+      "campus": "中興校本部",
+      "instructor": "許家得",
+      "unit": "創經學程",
+      "capacity": "40",
+      "lang": "中文",
+      "note": "第2~5週上課地點：綜合體育館／1F視聽教室；第6~16週上課地點：高爾夫球場"
+    },
+    {
+      "id": "nchu:1554",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 1,
+      "className": "創經1",
+      "code": "1554",
+      "name": "商業簿記",
+      "nameEn": "Commercial Bookkeeping",
+      "required": "選修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "A"
+          ]
+        }
+      ],
+      "timeRaw": "2A",
+      "room": "Y303",
+      "campus": "中興校本部",
+      "instructor": "蘇迺惠",
+      "unit": "創經學程",
+      "capacity": "40",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:1521",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 2,
+      "className": "創經2",
+      "code": "1521",
+      "name": "會計學 A",
+      "nameEn": "Accounting",
+      "required": "選修",
+      "credits": 3,
+      "term": "全",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "timeRaw": "2ABC",
+      "room": "Y302",
+      "campus": "中興校本部",
+      "instructor": "余駿展",
+      "unit": "生管學程",
+      "capacity": "10",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:2551",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 2,
+      "className": "創經2",
+      "code": "2551",
+      "name": "知識管理與創新",
+      "nameEn": "Knowledge Management and Innovation",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "9",
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "timeRaw": "39AB",
+      "room": "Y204",
+      "campus": "中興校本部",
+      "instructor": "謝焸君",
+      "unit": "創經學程",
+      "capacity": "50",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:2552",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 2,
+      "className": "創經2",
+      "code": "2552",
+      "name": "應用統計學",
+      "nameEn": "Applied Statistics",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "timeRaw": "2ABC",
+      "room": "SC549",
+      "campus": "中興校本部",
+      "instructor": "遲銘璋",
+      "unit": "創經學程",
+      "capacity": "50",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:2553",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 2,
+      "className": "創經2",
+      "code": "2553",
+      "name": "個體經濟學",
+      "nameEn": "Microeconomics",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "timeRaw": "1CD",
+      "room": "Y403",
+      "campus": "中興校本部",
+      "instructor": "曾麗文",
+      "unit": "創經學程",
+      "capacity": "40",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:2554",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 2,
+      "className": "創經2",
+      "code": "2554",
+      "name": "中小企業管理",
+      "nameEn": "Small Business Management",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "timeRaw": "4CD",
+      "room": "Y207",
+      "campus": "中興校本部",
+      "instructor": "待聘",
+      "unit": "創經學程",
+      "capacity": "40",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:2555",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 2,
+      "className": "創經2",
+      "code": "2555",
+      "name": "貨幣銀行學",
+      "nameEn": "Money and Banking",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "timeRaw": "1AB",
+      "room": "Y403",
+      "campus": "中興校本部",
+      "instructor": "曾麗文",
+      "unit": "創經學程",
+      "capacity": "40",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:2556",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 2,
+      "className": "創經2",
+      "code": "2556",
+      "name": "國際企業管理",
+      "nameEn": "International Business Management",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "timeRaw": "4AB",
+      "room": "Y207",
+      "campus": "中興校本部",
+      "instructor": "待聘",
+      "unit": "創經學程",
+      "capacity": "40",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:3551",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 3,
+      "className": "創經3",
+      "code": "3551",
+      "name": "人力資源管理",
+      "nameEn": "Human Resource Management",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "timeRaw": "3BCD",
+      "room": "Y401",
+      "campus": "中興校本部",
+      "instructor": "黃瑞庭",
+      "unit": "創經學程",
+      "capacity": "50",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:3552",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 3,
+      "className": "創經3",
+      "code": "3552",
+      "name": "服務創新",
+      "nameEn": "Service Innovation",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "9",
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "timeRaw": "19AB",
+      "room": "Y203",
+      "campus": "中興校本部",
+      "instructor": "謝焸君",
+      "unit": "創經學程",
+      "capacity": "50",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:3553",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 3,
+      "className": "創經3",
+      "code": "3553",
+      "name": "新興電子商務應用",
+      "nameEn": "Emerging E-commerce",
+      "required": "選修",
+      "credits": 1,
+      "term": "半",
+      "slots": [
+        {
+          "day": 3,
+          "periods": [
+            "A"
+          ]
+        }
+      ],
+      "timeRaw": "3A",
+      "room": "Y202",
+      "campus": "中興校本部",
+      "instructor": "林子靖",
+      "unit": "創經學程",
+      "capacity": "40",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:3554",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 3,
+      "className": "創經3",
+      "code": "3554",
+      "name": "組織行為學",
+      "nameEn": "Organizational Behavior",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "timeRaw": "1CD",
+      "room": "Y202",
+      "campus": "中興校本部",
+      "instructor": "林子靖",
+      "unit": "創經學程",
+      "capacity": "50",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:3555",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 3,
+      "className": "創經3",
+      "code": "3555",
+      "name": "民法概要",
+      "nameEn": "Civil Law",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 5,
+          "periods": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "timeRaw": "5AB",
+      "room": "Y309",
+      "campus": "中興校本部",
+      "instructor": "莊中原",
+      "unit": "創經學程",
+      "capacity": "40",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:3556",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 3,
+      "className": "創經3",
+      "code": "3556",
+      "name": "服務業管理",
+      "nameEn": "Service Management",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 5,
+          "periods": [
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "timeRaw": "5CD",
+      "room": "Y313",
+      "campus": "中興校本部",
+      "instructor": "謝東昇",
+      "unit": "創經學程",
+      "capacity": "40",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:3557",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 3,
+      "className": "創經3",
+      "code": "3557",
+      "name": "健康休閒事業管理實務",
+      "nameEn": "Practical Management of Health and Leisure Business",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "timeRaw": "4AB",
+      "room": "Y304",
+      "campus": "中興校本部",
+      "instructor": "吳孟玳",
+      "unit": "創經學程",
+      "capacity": "40",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:3558",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 3,
+      "className": "創經3",
+      "code": "3558",
+      "name": "市場調查與分析",
+      "nameEn": "Marketing research and Analysis",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "timeRaw": "4CD",
+      "room": "Y410",
+      "campus": "中興校本部",
+      "instructor": "林月能",
+      "unit": "創經學程",
+      "capacity": "40",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:3559",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 3,
+      "className": "創經3",
+      "code": "3559",
+      "name": "企業合併與收購",
+      "nameEn": "Business Mergers and Acquisitions",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "timeRaw": "4CD",
+      "room": "Y202",
+      "campus": "中興校本部",
+      "instructor": "高健洲",
+      "unit": "創經學程",
+      "capacity": "40",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:4551",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 4,
+      "className": "創經4",
+      "code": "4551",
+      "name": "策略管理",
+      "nameEn": "Strategic Management",
+      "required": "必修",
+      "credits": 3,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "timeRaw": "1ABC",
+      "room": "Y301",
+      "campus": "中興校本部",
+      "instructor": "卓訓全",
+      "unit": "創經學程",
+      "capacity": "50",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:4552",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 4,
+      "className": "創經4",
+      "code": "4552",
+      "name": "運動賽會管理",
+      "nameEn": "Event Management",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "timeRaw": "2CD",
+      "room": "Y204",
+      "campus": "中興校本部",
+      "instructor": "江信宏等",
+      "unit": "創經學程",
+      "capacity": "30",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:4553",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 4,
+      "className": "創經4",
+      "code": "4553",
+      "name": "發明與創意設計管理",
+      "nameEn": "Invention and Creative Design Management",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 2,
+          "periods": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "timeRaw": "2AB",
+      "room": "Y208",
+      "campus": "中興校本部",
+      "instructor": "吳孟玳",
+      "unit": "創經學程",
+      "capacity": "50",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:4554",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 4,
+      "className": "創經4",
+      "code": "4554",
+      "name": "金融科技與創新",
+      "nameEn": "Financial technology and Innovation",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 1,
+          "periods": [
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "timeRaw": "1CD",
+      "room": "Y307",
+      "campus": "中興校本部",
+      "instructor": "林幸宜",
+      "unit": "創經學程",
+      "capacity": "40",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:4555",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 4,
+      "className": "創經4",
+      "code": "4555",
+      "name": "消費者行為",
+      "nameEn": "Consumer Behavior",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "timeRaw": "4CD",
+      "room": "Y313",
+      "campus": "中興校本部",
+      "instructor": "曾麗文等",
+      "unit": "創經學程",
+      "capacity": "40",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:4556",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 4,
+      "className": "創經4",
+      "code": "4556",
+      "name": "金融市場",
+      "nameEn": "Financial Markets",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 4,
+          "periods": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "timeRaw": "4AB",
+      "room": "Y410",
+      "campus": "中興校本部",
+      "instructor": "林月能",
+      "unit": "創經學程",
+      "capacity": "40",
+      "lang": "中文",
+      "note": ""
+    },
+    {
+      "id": "nchu:5551",
+      "school": "nchu",
+      "dept": "創經學程",
+      "deptCode": "N01G",
+      "level": "進修學士班",
+      "grade": 5,
+      "className": "創經5",
+      "code": "5551",
+      "name": "產業分析",
+      "nameEn": "Industry and Competitive Analysis",
+      "required": "選修",
+      "credits": 2,
+      "term": "半",
+      "slots": [
+        {
+          "day": 5,
+          "periods": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "timeRaw": "5AB",
+      "room": "Y313",
+      "campus": "中興校本部",
+      "instructor": "謝東昇",
+      "unit": "創經學程",
+      "capacity": "35",
+      "lang": "中文",
+      "note": ""
+    }
+  ]
+}

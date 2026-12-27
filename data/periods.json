@@ -1,0 +1,268 @@
+{
+  "semester": "115-2",
+  "semesterLabel": "115 學年度第 2 學期（2027 春季）",
+  "startDate": "2027-02-22",
+  "schools": {
+    "nchu": {
+      "name": "中興大學",
+      "short": "中興",
+      "program": "創新產業經營進修學士學位學程（N01G）",
+      "sourceUrl": "https://onepiece.nchu.edu.tw/cofsys/plsql/crseqry_home",
+      "periods": {
+        "1": {
+          "start": "08:10",
+          "end": "09:00"
+        },
+        "2": {
+          "start": "09:10",
+          "end": "10:00"
+        },
+        "3": {
+          "start": "10:10",
+          "end": "11:00"
+        },
+        "4": {
+          "start": "11:10",
+          "end": "12:00"
+        },
+        "5": {
+          "start": "13:10",
+          "end": "14:00"
+        },
+        "6": {
+          "start": "14:10",
+          "end": "15:00"
+        },
+        "7": {
+          "start": "15:10",
+          "end": "16:00"
+        },
+        "8": {
+          "start": "16:10",
+          "end": "17:00"
+        },
+        "9": {
+          "start": "17:10",
+          "end": "18:00"
+        },
+        "A": {
+          "start": "18:20",
+          "end": "19:10"
+        },
+        "B": {
+          "start": "19:15",
+          "end": "20:05"
+        },
+        "C": {
+          "start": "20:10",
+          "end": "21:00"
+        },
+        "D": {
+          "start": "21:05",
+          "end": "21:55"
+        }
+      }
+    },
+    "ntcu": {
+      "name": "臺中教育大學",
+      "short": "中教大",
+      "program": "管理學院（國企系／文創系／事經所）",
+      "sourceUrl": "https://ecs.ntcu.edu.tw/pub/TchSchedule_Search.aspx",
+      "periods": {
+        "1": {
+          "start": "08:10",
+          "end": "09:00"
+        },
+        "2": {
+          "start": "09:10",
+          "end": "10:00"
+        },
+        "3": {
+          "start": "10:20",
+          "end": "11:10"
+        },
+        "4": {
+          "start": "11:20",
+          "end": "12:10"
+        },
+        "5": {
+          "start": "12:20",
+          "end": "13:10"
+        },
+        "6": {
+          "start": "13:30",
+          "end": "14:20"
+        },
+        "7": {
+          "start": "14:30",
+          "end": "15:20"
+        },
+        "8": {
+          "start": "15:40",
+          "end": "16:30"
+        },
+        "9": {
+          "start": "16:40",
+          "end": "17:30"
+        },
+        "10": {
+          "start": "17:40",
+          "end": "18:30"
+        },
+        "11": {
+          "start": "18:40",
+          "end": "19:25"
+        },
+        "12": {
+          "start": "19:25",
+          "end": "20:10"
+        },
+        "13": {
+          "start": "20:20",
+          "end": "21:05"
+        }
+      }
+    }
+  },
+  "presets": [
+    {
+      "id": "cross-mgmt-sample",
+      "label": "跨校商管對照範例（10 門，含衝堂示範）",
+      "description": "公開課號組合：含中教大 5 門與中興創經 5 門常見商管課程，方便直接測試衝堂與學分規則。",
+      "courseIds": [
+        "ntcu:AIB10210:3",
+        "ntcu:AIB10150:1",
+        "ntcu:AIB10060:1",
+        "ntcu:AIB20180:5",
+        "ntcu:AIB20700:9",
+        "nchu:2552",
+        "nchu:3551",
+        "nchu:1552",
+        "nchu:3553",
+        "nchu:2556"
+      ]
+    },
+    {
+      "id": "non-conflict-18",
+      "label": "無衝堂 18 學分範例（中教大 6 ＋ 中興 12）",
+      "description": "符合跨校上限 6 學分與 1/3 原則的公開課號試排範例（仍須依各校審核結果為準）。",
+      "courseIds": [
+        "ntcu:AIB10210:3",
+        "ntcu:AIB10150:1",
+        "nchu:2552",
+        "nchu:3551",
+        "nchu:1552",
+        "nchu:3553",
+        "nchu:2556"
+      ]
+    }
+  ],
+  "referenceRequired": [
+    {
+      "id": "econ1",
+      "name": "經濟學（一）",
+      "credits": 3
+    },
+    {
+      "id": "econ2",
+      "name": "經濟學（二）",
+      "credits": 3
+    },
+    {
+      "id": "stat",
+      "name": "統計學",
+      "credits": 3
+    },
+    {
+      "id": "appstat",
+      "name": "應用統計學",
+      "credits": 3
+    },
+    {
+      "id": "mgmt",
+      "name": "管理學",
+      "credits": 3
+    },
+    {
+      "id": "fin",
+      "name": "財務管理",
+      "credits": 3
+    },
+    {
+      "id": "mkt",
+      "name": "行銷管理",
+      "credits": 3
+    },
+    {
+      "id": "strat",
+      "name": "策略管理",
+      "credits": 3
+    },
+    {
+      "id": "hrm",
+      "name": "人力資源管理",
+      "credits": 3
+    },
+    {
+      "id": "km",
+      "name": "知識管理與創新",
+      "credits": 3
+    },
+    {
+      "id": "svc",
+      "name": "服務創新",
+      "credits": 3
+    },
+    {
+      "id": "iis",
+      "name": "創新資訊服務",
+      "credits": 3
+    },
+    {
+      "id": "ethics",
+      "name": "企業倫理",
+      "credits": 2
+    },
+    {
+      "id": "biz",
+      "name": "企業概論",
+      "credits": 2
+    }
+  ],
+  "graduationRules": {
+    "totalCredits": 128,
+    "genEdCredits": 28,
+    "requiredCredits": 40,
+    "electiveCredits": 60,
+    "maxExternalCredits": 24,
+    "peCredits": 2,
+    "maxCrossSchoolCredits": 6,
+    "maxCrossSchoolRatio": 0.3334
+  },
+  "timeline": [
+    {
+      "date": "2027-01-13 ~ 01-15",
+      "label": "中興通識第 1 階段選課（10:00 起～08:00 止）"
+    },
+    {
+      "date": "2027-01-20 ~ 01-21",
+      "label": "中興進修學士班網路初選（1–5 年級）"
+    },
+    {
+      "date": "2027-02-15 ~ 02-20",
+      "label": "中興學士班網路初選"
+    },
+    {
+      "date": "2027-02-22",
+      "label": "兩校 115-2 開學日"
+    },
+    {
+      "date": "2027-02-22 ~ 02-27",
+      "label": "中興全校網路加退選（10:00 起～08:00 止）"
+    },
+    {
+      "date": "2027-02-22 ~ 03-02",
+      "label": "中教大受理外校生校際選課（平日 08:30–17:30，12:10–13:30 午休）"
+    }
+  ]
+}

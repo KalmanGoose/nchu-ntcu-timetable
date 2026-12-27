@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="雙校課表" />
+  <title>中興 × 中教大 115-2 跨校課表</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-main">
+        <div class="title-block">
+          <h1 class="app-title">115-2 跨校課表</h1>
+          <p class="app-subtitle">中興創經 × 中教大管理學院 · 純本機儲存</p>
+        </div>
+        <div class="header-actions">
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="切換深淺色主題" title="切換主題">
+            <span id="themeIcon" aria-hidden="true">◐</span>
+          </button>
+        </div>
+      </div>
+      <div class="header-stats">
+        <span class="mini-stat"><strong id="hdrTotal">0</strong> 學分</span>
+        <span class="mini-stat nchu">中興 <strong id="hdrNchu">0</strong></span>
+        <span class="mini-stat ntcu">中教大 <strong id="hdrNtcu">0</strong></span>
+        <span id="hdrConflict" class="mini-stat conflict hidden">衝堂 <strong id="hdrConflictCount">0</strong></span>
+      </div>
+    </header>
+
+    <main id="mainContent" class="app-main">
+      <!-- Tab 1: Schedule -->
+      <section id="tab-schedule" class="tab-panel active" aria-label="我的課表">
+        <div class="schedule-toolbar">
+          <div class="segmented" role="tablist" aria-label="檢視模式">
+            <button id="btnViewDay" class="seg-btn active" type="button" data-view="day">單日</button>
+            <button id="btnViewWeek" class="seg-btn" type="button" data-view="week">整週</button>
+          </div>
+          <div class="legend">
+            <span class="legend-dot nchu">中興</span>
+            <span class="legend-dot ntcu">中教大</span>
+            <span class="legend-dot conflict">衝堂</span>
+          </div>
+        </div>
+
+        <div id="scheduleConflictBanner" class="banner banner-danger hidden" role="alert"></div>
+
+        <div id="dayView">
+          <div id="dayPills" class="day-pills" role="tablist" aria-label="選擇星期"></div>
+          <div id="daySwipeArea" class="day-list"></div>
+          <p class="swipe-hint">左右滑動可切換星期一～週五</p>
+        </div>
+
+        <div id="weekView" class="week-wrap hidden">
+          <div id="weekGrid" class="week-grid"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Browse Courses -->
+      <section id="tab-browse" class="tab-panel" aria-label="找課">
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="搜尋課名、課號、老師、教室、系所…" autocomplete="off" />
+          <button id="clearSearchBtn" class="clear-search hidden" type="button" aria-label="清除搜尋">✕</button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="chip-row" id="filterSchool">
+            <button class="chip active" type="button" data-val="all">全部學校</button>
+            <button class="chip" type="button" data-val="ntcu">中教大</button>
+            <button class="chip" type="button" data-val="nchu">中興創經</button>
+          </div>
+          <div class="chip-row" id="filterLevel">
+            <button class="chip active" type="button" data-val="undergrad">學士／進修</button>
+            <button class="chip" type="button" data-val="all">含碩士班</button>
+            <button class="chip" type="button" data-val="grad">僅碩士班</button>
+          </div>
+          <div class="chip-row" id="filterDay">
+            <button class="chip active" type="button" data-val="all">全部星期</button>
+            <button class="chip" type="button" data-val="1">一</button>
+            <button class="chip" type="button" data-val="2">二</button>
+            <button class="chip" type="button" data-val="3">三</button>
+            <button class="chip" type="button" data-val="4">四</button>
+            <button class="chip" type="button" data-val="5">五</button>
+          </div>
+          <div class="chip-row filter-subrow">
+            <div class="inline-chips" id="filterType">
+              <button class="chip active" type="button" data-val="all">必選不限</button>
+              <button class="chip" type="button" data-val="必修">必修</button>
+              <button class="chip" type="button" data-val="選修">選修</button>
+            </div>
+            <label class="toggle-label">
+              <input id="hideConflictToggle" type="checkbox" />
+              <span>隱藏衝堂</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="browse-meta">
+          <span id="browseCount">載入課程中…</span>
+          <button id="resetFiltersBtn" class="link-btn" type="button">重設篩選</button>
+        </div>
+
+        <div id="courseList" class="course-list"></div>
+      </section>
+
+      <!-- Tab 3: Credits & Tools -->
+      <section id="tab-credits" class="tab-panel" aria-label="學分統計與工具">
+        <div class="card">
+          <div class="card-head">
+            <h2>本學期學分統計</h2>
+            <span class="badge badge-neutral">115-2</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <span class="stat-label">總學分</span>
+              <span id="statTotal" class="stat-value">0</span>
+            </div>
+            <div class="stat-box nchu">
+              <span class="stat-label">中興學分</span>
+              <span id="statNchu" class="stat-value">0</span>
+            </div>
+            <div class="stat-box ntcu">
+              <span class="stat-label">中教大學分</span>
+              <span id="statNtcu" class="stat-value">0</span>
+            </div>
+          </div>
+
+          <div class="ratio-block">
+            <div class="ratio-label-row">
+              <span>跨校學分占比（上限建議 ≤ 1/3）</span>
+              <strong id="ratioText">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="ratioBar" class="progress-fill" style="width:0%"></div>
+              <div class="ratio-marker" style="left:33.33%" title="1/3 上限"></div>
+            </div>
+          </div>
+
+          <div id="ruleWarnings" class="warnings-stack"></div>
+          <div id="creditsConflictList" class="warnings-stack"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>快速載入公開範例組合</h2>
+          </div>
+          <p class="muted-note">僅含公開課號，載入後可自由增減；所有選擇僅保存在你的瀏覽器本機。</p>
+          <div id="presetButtons" class="stack-buttons"></div>
+          <button id="clearAllBtn" class="btn btn-danger-outline btn-block" type="button">清空目前課表</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>備份與還原（純本機）</h2>
+          </div>
+          <p class="muted-note">匯出 JSON 檔案至你的裝置，換手機或清除瀏覽器前可手動還原。資料不會上傳至任何伺服器。</p>
+          <div class="btn-row">
+            <button id="exportBtn" class="btn btn-secondary" type="button">匯出 JSON</button>
+            <label class="btn btn-secondary file-btn">
+              匯入 JSON
+              <input id="importInput" type="file" accept="application/json,.json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <details class="card accordion">
+          <summary class="accordion-head">
+            <span>畢業門檻自我追蹤（選填・純本機空白清單）</span>
+            <span class="badge badge-neutral">無預填個資</span>
+          </summary>
+          <div class="accordion-body">
+            <p class="muted-note">此區預設全數空白，僅供你在自己手機上勾選紀錄，不會上傳或同步至 GitHub。</p>
+            <div class="manual-grid">
+              <label class="field">
+                <span>通識已修（門檻 28）</span>
+                <input id="mcGenEd" type="number" min="0" max="100" inputmode="numeric" placeholder="0" />
+              </label>
+              <label class="field">
+                <span>本系選修已修（建議 ≥ 36）</span>
+                <input id="mcDeptElective" type="number" min="0" max="120" inputmode="numeric" placeholder="0" />
+              </label>
+              <label class="field">
+                <span>外系選修已修（上限 24）</span>
+                <input id="mcExternal" type="number" min="0" max="40" inputmode="numeric" placeholder="0" />
+              </label>
+              <label class="field">
+                <span>體育已修（門檻 2，不計總分）</span>
+                <input id="mcPe" type="number" min="0" max="10" inputmode="numeric" placeholder="0" />
+              </label>
+            </div>
+            <div id="trackerSummary" class="tracker-summary"></div>
+            <h3 class="sub-heading">系專業必修 14 門（40 學分）</h3>
+            <div id="requiredChecklist" class="checklist"></div>
+          </div>
+        </details>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>115-2 重要選課時程</h2>
+          </div>
+          <ul id="timelineList" class="timeline-list"></ul>
+          <div class="source-links">
+            <a href="https://onepiece.nchu.edu.tw/cofsys/plsql/crseqry_home" target="_blank" rel="noopener noreferrer">中興課程查詢系統 ↗</a>
+            <a href="https://ecs.ntcu.edu.tw/pub/TchSchedule_Search.aspx" target="_blank" rel="noopener noreferrer">中教大開課查詢系統 ↗</a>
+          </div>
+          <p class="muted-note tiny">開課資料來源為兩校公開查詢系統（擷取日期 2026-12-27），實際教室、時間、加退選資格與學分費以各校最新公告為準。</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主導覽">
+      <button class="nav-btn active" type="button" data-tab="schedule">
+        <span class="nav-icon" aria-hidden="true">📅</span>
+        <span class="nav-label">課表</span>
+        <span id="navConflictDot" class="nav-dot hidden"></span>
+      </button>
+      <button class="nav-btn" type="button" data-tab="browse">
+        <span class="nav-icon" aria-hidden="true">🔍</span>
+        <span class="nav-label">找課</span>
+      </button>
+      <button class="nav-btn" type="button" data-tab="credits">
+        <span class="nav-icon" aria-hidden="true">📊</span>
+        <span class="nav-label">學分</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Detail Bottom Sheet Modal -->
+  <div id="detailBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/schedule.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

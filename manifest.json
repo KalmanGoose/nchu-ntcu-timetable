@@ -1,0 +1,18 @@
+{
+  "name": "中興 × 中教大 115-2 課表",
+  "short_name": "雙校課表",
+  "description": "純本機儲存、零個資上傳的 115-2 跨校排課與衝堂檢查工具",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#0f766e",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
