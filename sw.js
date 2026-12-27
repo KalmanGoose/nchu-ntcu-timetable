@@ -1,5 +1,5 @@
 /* Service Worker: Network-First so updates apply immediately; offline fallback to cache */
-const CACHE_NAME = "nchu-ntcu-tt-1152-v8";
+const CACHE_NAME = "nchu-ntcu-tt-1152-v9";
 const ASSETS = [
   "./",
   "./index.html",

@@ -18,7 +18,39 @@
     moon: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>`,
     auto: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>`,
     checkCircle: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/></svg>`,
+    note: `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
   };
+
+  const SWEET_OPTIONS = [
+    { val: "sweet", label: "超甜", cls: "tag-sweet" },
+    { val: "mid", label: "普通", cls: "tag-mid" },
+    { val: "hard", label: "偏硬", cls: "tag-hard" },
+  ];
+
+  const WORKLOAD_OPTIONS = [
+    { val: "light", label: "涼・作業少", cls: "tag-sweet" },
+    { val: "mid", label: "適中", cls: "tag-mid" },
+    { val: "heavy", label: "重・報告多", cls: "tag-hard" },
+  ];
+
+  function getCourseNote(courseId) {
+    const raw = state.courseNotes && state.courseNotes[courseId];
+    return raw && typeof raw === "object" ? raw : { sweet: "", workload: "", note: "" };
+  }
+
+  function hasAnyCourseNote(courseId) {
+    const n = getCourseNote(courseId);
+    return Boolean(n.sweet || n.workload || (n.note && n.note.trim()));
+  }
+
+  function renderNoteTagsHtml(n) {
+    const tags = [];
+    const sOpt = SWEET_OPTIONS.find((x) => x.val === n.sweet);
+    if (sOpt) tags.push(`<span class="tag ${sOpt.cls}">${sOpt.label}</span>`);
+    const wOpt = WORKLOAD_OPTIONS.find((x) => x.val === n.workload);
+    if (wOpt) tags.push(`<span class="tag ${wOpt.cls}">${wOpt.label}</span>`);
+    return tags.join("");
+  }
 
   const state = Storage.loadState();
   const filters = {
@@ -280,6 +312,17 @@
           const roomText = course.room
             ? `${esc(course.room)}${course.campus ? " · " + esc(course.campus) : ""}`
             : "教室未定";
+          const cNote = getCourseNote(course.id);
+          const noteTags = renderNoteTagsHtml(cNote);
+          const hasNote = hasAnyCourseNote(course.id);
+          const noteBarHtml = `
+            <div class="slot-note-bar">
+              <div class="slot-note-top">
+                <div class="badges">${noteTags || `<span class="tag tag-neutral">尚未註記</span>`}</div>
+                <button class="note-edit-btn" type="button" data-note-id="${esc(course.id)}">${ICONS.note}<span>${hasNote ? "編輯註記" : "＋ 註記"}</span></button>
+              </div>
+              ${cNote.note && cNote.note.trim() ? `<p class="slot-note-text">${esc(cNote.note.trim())}</p>` : ""}
+            </div>`;
           return `
             <div class="t-row">
               <div class="t-rail">
@@ -299,16 +342,39 @@
                   <span class="meta-item">${ICONS.user}${esc(course.instructor || "待聘")}</span>
                 </div>
                 ${confHtml}
+                ${noteBarHtml}
               </article>
             </div>`;
         })
         .join("");
+      dayListEl.querySelectorAll("[data-note-id]").forEach((btn) => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          openCourseDetail(btn.dataset.noteId, true);
+        };
+      });
       dayListEl.querySelectorAll("[data-course-id]").forEach((card) => {
-        card.onclick = () => openCourseDetail(card.dataset.courseId);
+        card.onclick = () => openCourseDetail(card.dataset.courseId, false);
       });
     }
 
-    renderWeekGrid(dayBuckets, conflicts);
+    const weekViewEl = document.getElementById("weekView");
+    if (selected.length === 0) {
+      weekViewEl.innerHTML = `
+        <div class="empty-state" style="border:0;padding:24px 16px">
+          <div class="empty-icon">${ICONS.calendarEmpty}</div>
+          <h3>課表目前是空的</h3>
+          <p>按右上角「自動排課」、前往「找課」挑選，或載入公開範例組合試排。</p>
+          <button class="btn btn-primary btn-block" type="button" id="weekEmptyAuto" style="margin-bottom:8px">啟動自動排課</button>
+          <button class="btn btn-tonal btn-block" type="button" id="weekEmptyBrowse">去「找課」挑課程</button>
+        </div>`;
+      document.getElementById("weekEmptyAuto").onclick = () =>
+        document.getElementById("openAutoSchedBtn").click();
+      document.getElementById("weekEmptyBrowse").onclick = () => switchTab("browse");
+    } else {
+      weekViewEl.innerHTML = `<div id="weekGrid" class="week-grid"></div>`;
+      renderWeekGrid(dayBuckets, conflicts);
+    }
   }
 
   function renderWeekGrid(dayBuckets, conflicts) {
@@ -358,7 +424,9 @@
             const wPct = 100 / p.totalCols;
             const leftPct = p.col * wPct;
             const isConf = (conflicts.byCourse[p.course.id] || []).some((x) => x.day === d);
+            const noteDot = hasAnyCourseNote(p.course.id) ? `<span class="week-note-dot" title="已有註記"></span>` : "";
             return `<div class="week-block ${p.course.school} ${isConf ? "conflict" : ""}" style="top:${top}px;height:${height}px;left:calc(${leftPct}% + 2px);width:calc(${wPct}% - 4px);" data-course-id="${esc(p.course.id)}" title="${esc(p.course.name)} ${p.iv.start}-${p.iv.end}">
+              ${noteDot}
               <span class="week-block-name">${esc(p.course.name)}</span>
               <span class="week-block-room">${esc(p.course.room || "")}</span>
             </div>`;
@@ -640,7 +708,7 @@
     showToast(`已載入範例`);
   }
 
-  function openCourseDetail(courseId) {
+  function openCourseDetail(courseId, focusNote) {
     const c = courseMap.get(courseId);
     if (!c) return;
     const isAdded = state.selectedIds.includes(c.id);
@@ -664,11 +732,33 @@
     const dlHtml = rows
       .map(([k, v]) => `<div class="detail-dl-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
       .join("");
+
+    const cNote = getCourseNote(c.id);
+    const sweetChips = SWEET_OPTIONS.map(
+      (o) => `<button class="chip ${cNote.sweet === o.val ? "active" : ""}" type="button" data-sweet-val="${o.val}">${o.label}</button>`
+    ).join("");
+    const workChips = WORKLOAD_OPTIONS.map(
+      (o) => `<button class="chip ${cNote.workload === o.val ? "active" : ""}" type="button" data-work-val="${o.val}">${o.label}</button>`
+    ).join("");
+
     document.getElementById("detailBody").innerHTML = `
       <div class="badges">${extraTags(c)}</div>
       <h2 id="detailTitle" class="detail-title">${esc(c.name)}</h2>
       <p class="detail-en">${esc(c.nameEn || "")}</p>
       ${confHtml}
+      <div class="note-editor" id="noteEditorBox">
+        <div class="note-editor-head">個人課程註記<span>僅存此裝置本機</span></div>
+        <div class="auto-group">
+          <span class="auto-label">甜度</span>
+          <div class="chip-row" id="noteSweetGroup">${sweetChips}</div>
+        </div>
+        <div class="auto-group">
+          <span class="auto-label">涼度／作業量</span>
+          <div class="chip-row" id="noteWorkGroup">${workChips}</div>
+        </div>
+        <textarea id="noteTextarea" class="note-textarea" placeholder="例如：不點名、作業簡單、期中開書、分組輕鬆…">${esc(cNote.note || "")}</textarea>
+        <button id="saveNoteBtn" class="btn btn-tonal btn-block" type="button">儲存註記</button>
+      </div>
       <dl class="detail-dl">${dlHtml}</dl>
       <div class="detail-actions">
         <button id="detailToggleBtn" class="btn ${isAdded ? "btn-danger-ghost" : "btn-primary"}" type="button">${isAdded ? "從課表移除" : "加入我的課表"}</button>
@@ -676,11 +766,46 @@
       </div>
     `;
     document.getElementById("detailBackdrop").classList.remove("hidden");
+
+    let draftSweet = cNote.sweet || "";
+    let draftWork = cNote.workload || "";
+    document.querySelectorAll("#noteSweetGroup .chip").forEach((chip) => {
+      chip.onclick = () => {
+        draftSweet = draftSweet === chip.dataset.sweetVal ? "" : chip.dataset.sweetVal;
+        document.querySelectorAll("#noteSweetGroup .chip").forEach((x) => {
+          x.classList.toggle("active", x.dataset.sweetVal === draftSweet);
+        });
+      };
+    });
+    document.querySelectorAll("#noteWorkGroup .chip").forEach((chip) => {
+      chip.onclick = () => {
+        draftWork = draftWork === chip.dataset.workVal ? "" : chip.dataset.workVal;
+        document.querySelectorAll("#noteWorkGroup .chip").forEach((x) => {
+          x.classList.toggle("active", x.dataset.workVal === draftWork);
+        });
+      };
+    });
+    document.getElementById("saveNoteBtn").onclick = () => {
+      const text = document.getElementById("noteTextarea").value.trim();
+      state.courseNotes = state.courseNotes || {};
+      if (!draftSweet && !draftWork && !text) {
+        delete state.courseNotes[c.id];
+      } else {
+        state.courseNotes[c.id] = { sweet: draftSweet, workload: draftWork, note: text };
+      }
+      persist();
+      renderAll();
+      showToast("已儲存課程註記（僅存本機）");
+    };
+
     document.getElementById("detailCloseBtn").onclick = closeDetail;
     document.getElementById("detailToggleBtn").onclick = () => {
       toggleCourse(c.id);
       closeDetail();
     };
+    if (focusNote) {
+      setTimeout(() => document.getElementById("noteTextarea")?.focus(), 80);
+    }
   }
 
   function closeDetail() {
@@ -952,6 +1077,9 @@
         const res = Storage.parseImportJson(text, validIds);
         state.selectedIds = res.selectedIds;
         state.checkedRequired = res.checkedRequired;
+        if (res.courseNotes) {
+          state.courseNotes = { ...state.courseNotes, ...res.courseNotes };
+        }
         if (res.manualCredits) {
           state.manualCredits = { ...state.manualCredits, ...res.manualCredits };
         }
@@ -1138,7 +1266,7 @@
     applyTheme();
     wireEvents();
     try {
-      const ver = "20261228-v8";
+      const ver = "20261228-v9";
       const [periodsRes, nchuRes, ntcuRes, compRes] = await Promise.all([
         fetch(`./data/periods.json?v=${ver}`, { cache: "no-store" }),
         fetch(`./data/nchu-1152-courses.json?v=${ver}`, { cache: "no-store" }),

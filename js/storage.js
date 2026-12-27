@@ -6,9 +6,10 @@
 
   function defaultState() {
     return {
-      version: 1,
+      version: 2,
       selectedIds: [],
       checkedRequired: {},
+      courseNotes: {}, // courseId -> { sweet: "", workload: "", note: "" }
       manualCredits: {
         genEd: "",
         deptElective: "",
@@ -16,8 +17,9 @@
         pe: "",
       },
       theme: "auto", // auto | light | dark
-      viewMode: "day", // day | week
+      viewMode: "week", // week (default) | day
       activeDay: 1,
+      migratedWeekDefault: true,
     };
   }
 
@@ -27,7 +29,7 @@
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
       const base = defaultState();
-      return {
+      const merged = {
         ...base,
         ...parsed,
         selectedIds: Array.isArray(parsed.selectedIds) ? parsed.selectedIds : [],
@@ -35,11 +37,21 @@
           parsed.checkedRequired && typeof parsed.checkedRequired === "object"
             ? parsed.checkedRequired
             : {},
+        courseNotes:
+          parsed.courseNotes && typeof parsed.courseNotes === "object"
+            ? parsed.courseNotes
+            : {},
         manualCredits: {
           ...base.manualCredits,
           ...(parsed.manualCredits || {}),
         },
       };
+      // One-time migration so returning users immediately get the new "整週" default
+      if (!parsed.migratedWeekDefault) {
+        merged.viewMode = "week";
+        merged.migratedWeekDefault = true;
+      }
+      return merged;
     } catch {
       return defaultState();
     }
@@ -61,6 +73,7 @@
       exportedAt: new Date().toISOString(),
       selectedIds: state.selectedIds,
       checkedRequired: state.checkedRequired,
+      courseNotes: state.courseNotes,
       manualCredits: state.manualCredits,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
@@ -89,6 +102,10 @@
         parsed.checkedRequired && typeof parsed.checkedRequired === "object"
           ? parsed.checkedRequired
           : {},
+      courseNotes:
+        parsed.courseNotes && typeof parsed.courseNotes === "object"
+          ? parsed.courseNotes
+          : null,
       manualCredits:
         parsed.manualCredits && typeof parsed.manualCredits === "object"
           ? parsed.manualCredits
