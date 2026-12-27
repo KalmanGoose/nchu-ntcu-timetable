@@ -46,7 +46,7 @@
   --radius-lg: 18px;
   --radius-md: 14px;
   --radius-sm: 10px;
-  --nav-space: 96px;
+  --nav-space: 112px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -742,9 +742,9 @@ button, input, select {
 .week-block {
   position: absolute;
   border-radius: 9px;
-  padding: 4px 5px;
-  font-size: 10.5px;
-  line-height: 1.22;
+  padding: 4px 4px;
+  font-size: 10px;
+  line-height: 1.2;
   overflow: hidden;
   border: 1px solid transparent;
   cursor: pointer;
@@ -774,10 +774,13 @@ button, input, select {
   background: var(--danger-soft);
   border-color: var(--danger);
   color: var(--danger);
+  padding: 4px 2.5px;
+  font-size: 9.5px;
 }
 
 .week-block-name {
   font-weight: 700;
+  word-break: break-all;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -785,9 +788,13 @@ button, input, select {
 }
 
 .week-block-room {
-  font-size: 9.5px;
+  font-size: 8.5px;
+  letter-spacing: -0.02em;
   opacity: 0.78;
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Empty State */
