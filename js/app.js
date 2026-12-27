@@ -26,11 +26,15 @@
     school: "all",
     dept: "all",
     level: "undergrad",
+    grade: "all",
     day: "all",
     type: "all",
     hideConflicts: false,
     hideCompleted: false,
   };
+
+  let autoSeed = 0;
+  let lastAutoPlans = [];
 
   let periodsMeta = null;
   let allCourses = [];
@@ -380,6 +384,13 @@
     }
     if (filters.level === "undergrad" && course.level === "碩士班") return false;
     if (filters.level === "grad" && course.level !== "碩士班") return false;
+    if (filters.grade !== "all") {
+      if (filters.grade === "other") {
+        if (!(course.grade === 0 || course.grade >= 5)) return false;
+      } else {
+        if (Number(course.grade) !== Number(filters.grade)) return false;
+      }
+    }
     if (filters.type !== "all" && course.required !== filters.type) return false;
     if (filters.day !== "all") {
       const targetDay = Number(filters.day);
@@ -757,6 +768,7 @@
     bindChipGroup("filterSchool", "school");
     bindChipGroup("filterDept", "dept");
     bindChipGroup("filterLevel", "level");
+    bindChipGroup("filterGrade", "grade");
     bindChipGroup("filterDay", "day");
     bindChipGroup("filterType", "type");
     document.getElementById("hideCompletedToggle").onchange = (e) => {
@@ -772,6 +784,7 @@
       filters.school = "all";
       filters.dept = "all";
       filters.level = "undergrad";
+      filters.grade = "all";
       filters.day = "all";
       filters.type = "all";
       filters.hideConflicts = false;
@@ -784,6 +797,7 @@
         ["filterSchool", "all"],
         ["filterDept", "all"],
         ["filterLevel", "undergrad"],
+        ["filterGrade", "all"],
         ["filterDay", "all"],
         ["filterType", "all"],
       ]) {
@@ -793,6 +807,9 @@
       }
       renderBrowseTab(getSelectedCourses());
     };
+
+    // Auto scheduler modal
+    wireAutoScheduler();
 
     document.getElementById("clearAllBtn").onclick = () => {
       if (state.selectedIds.length === 0) {
@@ -854,8 +871,147 @@
       if (e.target.id === "detailBackdrop") closeDetail();
     };
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeDetail();
+      if (e.key === "Escape") {
+        closeDetail();
+        closeAuto();
+      }
     });
+  }
+
+  function closeAuto() {
+    document.getElementById("autoBackdrop").classList.add("hidden");
+  }
+
+  function getActiveVals(containerId) {
+    return Array.from(document.querySelectorAll(`#${containerId} .chip.active`)).map(
+      (el) => el.dataset.val
+    );
+  }
+
+  function runAutoSchedule() {
+    const Scheduler = window.TimetableScheduler;
+    if (!Scheduler || !periodsMeta) return;
+    const targetCredits = Number(getActiveVals("autoCredits")[0] || 18);
+    const schoolPref = getActiveVals("autoSchool")[0] || "balanced";
+    const timeBands = getActiveVals("autoBands");
+    if (!timeBands.length) {
+      showToast("請至少選一個允許時段");
+      return;
+    }
+    const avoidVals = getActiveVals("autoAvoid");
+    const avoidDays = [];
+    if (avoidVals.includes("day1")) avoidDays.push(1);
+    if (avoidVals.includes("day5")) avoidDays.push(5);
+    const avoidEarly8 = avoidVals.includes("early8");
+    const priorityKeywords = getActiveVals("autoKeywords");
+    const enforceCrossRules = document.getElementById("autoEnforceCross").checked;
+    const excludeCompleted = document.getElementById("autoExcludeDone").checked;
+    const keepCurrent = document.getElementById("autoKeepCurrent").checked;
+    const excludeGrad = document.getElementById("autoExcludeGrad").checked;
+
+    const res = Scheduler.generateSchedules(allCourses, periodsMeta, {
+      targetCredits,
+      schoolPref,
+      timeBands,
+      avoidDays,
+      avoidEarly8,
+      enforceCrossRules,
+      excludeCompleted,
+      excludeGrad,
+      keepSelectedIds: keepCurrent ? state.selectedIds : [],
+      priorityKeywords,
+      completedMatcher: isCompletedCourse,
+      seedOffset: autoSeed,
+      maxResults: 3,
+    });
+
+    lastAutoPlans = res.plans;
+    const out = document.getElementById("autoResults");
+    if (!res.plans.length || res.plans[0].courses.length === 0) {
+      out.innerHTML = `<div class="alert-card warning">${ICONS.alert}<div>找不到符合條件的無衝堂組合（可試著放寬時段、取消避開日或取消跨校上限）。</div></div>`;
+      return;
+    }
+
+    out.innerHTML = res.plans
+      .map((plan, idx) => {
+        const dayStr = plan.days.map((d) => `週${MathUtil.DAY_SHORT[d]}`).join("・") || "—";
+        const kwNote =
+          priorityKeywords.length > 0
+            ? `｜命中優先科目 ${plan.matchedKeywords.length}/${priorityKeywords.length}`
+            : "";
+        const ratioNote = plan.crossOk ? "" : " · 超出跨校原則";
+        const chips = plan.courses
+          .slice()
+          .sort((a, b) => (a.slots[0]?.day || 9) - (b.slots[0]?.day || 9))
+          .map(
+            (c) =>
+              `<span class="tag ${c.school === "nchu" ? "tag-nchu" : "tag-ntcu"}">${esc(c.name)} (${esc(c.credits)})</span>`
+          )
+          .join("");
+        return `
+          <div class="auto-plan-card">
+            <div class="auto-plan-head">
+              <div class="auto-plan-title">方案 ${idx + 1} · ${plan.totalCredits} 學分</div>
+              <span class="tag tag-neutral">中興 ${plan.nchuCredits} ＋ 中教大 ${plan.ntcuCredits}</span>
+            </div>
+            <div class="auto-plan-meta">上課 ${plan.dayCount} 天（${dayStr}）${kwNote}${ratioNote}</div>
+            <div class="auto-plan-courses">${chips}</div>
+            <button class="btn btn-primary btn-block" type="button" data-apply-plan="${idx}">套用此課表</button>
+          </div>`;
+      })
+      .join("");
+
+    out.querySelectorAll("[data-apply-plan]").forEach((btn) => {
+      btn.onclick = () => {
+        const plan = lastAutoPlans[Number(btn.dataset.applyPlan)];
+        if (!plan) return;
+        state.selectedIds = plan.courses.map((c) => c.id);
+        persist();
+        renderAll();
+        closeAuto();
+        switchTab("schedule");
+        showToast(`已套用方案 ${Number(btn.dataset.applyPlan) + 1}（${plan.totalCredits} 學分）`);
+      };
+    });
+  }
+
+  function wireAutoScheduler() {
+    document.getElementById("openAutoSchedBtn").onclick = () => {
+      document.getElementById("autoBackdrop").classList.remove("hidden");
+      if (!lastAutoPlans.length) runAutoSchedule();
+    };
+    document.getElementById("closeAutoBtn").onclick = closeAuto;
+    document.getElementById("autoBackdrop").onclick = (e) => {
+      if (e.target.id === "autoBackdrop") closeAuto();
+    };
+
+    // Single-select chip groups
+    for (const id of ["autoCredits", "autoSchool"]) {
+      const grp = document.getElementById(id);
+      grp.querySelectorAll(".chip").forEach((c) => {
+        c.onclick = () => {
+          grp.querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
+          c.classList.add("active");
+        };
+      });
+    }
+    // Multi-select chip groups
+    for (const id of ["autoBands", "autoAvoid", "autoKeywords"]) {
+      document.querySelectorAll(`#${id} .chip`).forEach((c) => {
+        c.onclick = () => c.classList.toggle("active");
+      });
+    }
+
+    document.getElementById("runAutoBtn").onclick = () => {
+      autoSeed = 0;
+      runAutoSchedule();
+      document.getElementById("autoResults").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+    document.getElementById("rerollAutoBtn").onclick = () => {
+      autoSeed += 1;
+      runAutoSchedule();
+      document.getElementById("autoResults").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
   }
 
   async function init() {

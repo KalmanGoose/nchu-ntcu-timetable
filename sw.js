@@ -1,11 +1,12 @@
 /* Service Worker for offline PWA timetable viewing */
-const CACHE_NAME = "nchu-ntcu-tt-1152-v4";
+const CACHE_NAME = "nchu-ntcu-tt-1152-v5";
 const ASSETS = [
   "./",
   "./index.html",
   "./css/style.css",
   "./js/storage.js",
   "./js/schedule.js",
+  "./js/scheduler.js",
   "./js/app.js",
   "./data/periods.json",
   "./data/nchu-1152-courses.json",
